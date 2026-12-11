@@ -190,7 +190,7 @@ export const demos: Demo[] = [
   },
   {
     id: "tnw-cesium",
-    title: "Ten noorden van de Waddeneilanden",
+    title: "Offshore Wind Park TNW",
     description:
       "The integrated ground model for Ten noorden van de Waddeneilanden, an offshore wind zone north of the Wadden Islands, rendered as 3D Tiles Voxels in CesiumJS. Geological units on a 25×25×0.1 m grid, from the quantitative ground model built by NGI and SAND Geophysics for the Netherlands Enterprise Agency (RVO).",
     category: "demo",
@@ -207,7 +207,7 @@ export const demos: Demo[] = [
       "Ten noorden van de Waddeneilanden ground model as 3D voxels in CesiumJS",
     country: "NL",
     sourceData: ["SEG-Y"],
-    gm: ["Voxel", "Geological"],
+    gm: ["Voxel", "Geological", "Geotechnical"],
   },
   {
     id: "bro-cpt-maplibre",
