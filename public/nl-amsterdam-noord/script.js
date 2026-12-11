@@ -737,13 +737,22 @@ try {
   const tileset_3dbag = await Cesium.Cesium3DTileset.fromUrl(
     "https://api.pdok.nl/kadaster/3d-basisvoorziening/ogc/v1/collections/gebouwen/3dtiles",
   );
-  // Red roofs: the tiles have no roof attribute, so color faces whose normal points up
+  // Red roofs: the tiles have no roof attribute, so color faces whose normal points up.
+  // "Up" is one vector, the ellipsoid normal at Amsterdam Noord: it tilts under 3° across the
+  // Netherlands, far inside the 0.25 to 0.35 margin between walls and roofs. Deriving it from
+  // fsInput.attributes.positionWC, a 32-bit ECEF position of millions of meters, broke on an
+  // Android phone's GPU and turned every wall red.
+  const upWC = Cesium.Ellipsoid.WGS84.geodeticSurfaceNormal(
+    Cesium.Cartesian3.fromDegrees(4.9, 52.385),
+  );
   tileset_3dbag.customShader = new Cesium.CustomShader({
+    uniforms: {
+      u_upWC: { type: Cesium.UniformType.VEC3, value: upWC },
+    },
     fragmentShaderText: `
       void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
         vec3 normalWC = normalize(czm_inverseViewRotation * fsInput.attributes.normalEC);
-        vec3 upWC = normalize(fsInput.attributes.positionWC);
-        float roof = smoothstep(0.25, 0.35, abs(dot(normalWC, upWC)));
+        float roof = smoothstep(0.25, 0.35, abs(dot(normalWC, u_upWC)));
         vec3 wall = material.diffuse;
         material.diffuse = mix(wall, vec3(0.87, 0.16, 0.16), roof);
         material.emissive += wall * 0.25 * (1.0 - roof);
