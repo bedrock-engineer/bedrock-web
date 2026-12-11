@@ -192,7 +192,7 @@ export const demos: Demo[] = [
     id: "tnw-cesium",
     title: "Offshore Wind Farm TNW",
     description:
-      "The integrated ground model for Ten noorden van de Waddeneilanden, an offshore wind farm zone north of the Wadden Islands that is still to be tendered, rendered as 3D Tiles Voxels in CesiumJS. Geological units on a 25×25×0.1 m grid, from the quantitative ground model built by NGI and SAND Geophysics for the Netherlands Enterprise Agency (RVO).",
+      "The integrated ground model of Ten noorden van de Waddeneilanden, an offshore wind farm zone north of the Wadden Islands that has yet to go out to tender. Built by NGI and SAND Geophysics for the Netherlands Enterprise Agency (RVO), shown as 3D Tiles voxels in CesiumJS: 25×25×0.1 m cells with their geotechnical unit and CPT values (qc, fs, u2).",
     category: "demo",
     href: "https://tnw.bedrock.engineer",
     linkText: "Explore CesiumJS demo",
