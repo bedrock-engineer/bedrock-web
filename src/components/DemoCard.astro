@@ -13,6 +13,7 @@ export interface Props {
   iframe?: string;
   image?: ImageMetadata;
   imageAlt?: string;
+  slides?: { image: ImageMetadata; alt: string; href?: string }[];
   badge?: string;
   class?: string;
   country?: string;
@@ -31,6 +32,7 @@ const {
   iframe,
   image,
   imageAlt,
+  slides,
   badge,
   class: className,
   country,
@@ -63,6 +65,11 @@ const tags = [...allTags].filter(
   (tag): tag is string => Boolean(tag) && !linkDetails.has(tag),
 );
 
+// The card's own image and any extra slides; with more than one, the card cycles through them
+const allSlides = image
+  ? [{ image, alt: imageAlt || title, href }, ...(slides ?? [])]
+  : [];
+
 // The main link and any extra links share one stack, so they are spaced alike on every card
 const allLinks: NonNullable<Props['links']> = [
   ...(href && linkText ? [{ href, label: linkText }] : []),
@@ -80,6 +87,30 @@ const allLinks: NonNullable<Props['links']> = [
           class="demo-iframe"
           title={title}
         />
+      ) : allSlides.length > 1 ? (
+        <div class="demo-card-slideshow" data-slideshow>
+          {allSlides.map((slide, i) => (
+            <div class="demo-card-slide" data-active={String(i === 0)} inert={i > 0 || undefined}>
+              {slide.href ? (
+                <a href={slide.href} target="_blank" rel="noopener noreferrer">
+                  <Image src={slide.image} alt={slide.alt} class="demo-image" />
+                </a>
+              ) : (
+                <Image src={slide.image} alt={slide.alt} class="demo-image" />
+              )}
+            </div>
+          ))}
+          <div class="demo-card-dots" role="group" aria-label="Images">
+            {allSlides.map((slide, i) => (
+              <button
+                type="button"
+                class="demo-card-dot"
+                aria-label={`Image ${i + 1} of ${allSlides.length}: ${slide.alt}`}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              />
+            ))}
+          </div>
+        </div>
       ) : image ? (
         href ? (
           <a href={href} target="_blank" rel="noopener noreferrer">
@@ -125,6 +156,51 @@ const allLinks: NonNullable<Props['links']> = [
     }
   </div>
 </div>
+
+<script>
+  // Cards with more than one image show the next one every few seconds. Pressing a dot shows
+  // that image and stops the cycle for good (WCAG 2.2.2); hovering or focusing the card pauses
+  // it. With reduced motion the images only change on a dot press.
+  const INTERVAL_MS = 5000;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const slideshow of document.querySelectorAll<HTMLElement>('[data-slideshow]')) {
+    const slides = [...slideshow.querySelectorAll<HTMLElement>('.demo-card-slide')];
+    const dots = [...slideshow.querySelectorAll<HTMLButtonElement>('.demo-card-dot')];
+    const card = slideshow.closest<HTMLElement>('.demo-card') ?? slideshow;
+    let active = 0;
+    let stopped = false;
+    let hovered = false;
+    let focused = false;
+
+    const show = (index: number) => {
+      slides.forEach((slide, i) => {
+        slide.dataset.active = String(i === index);
+        slide.inert = i !== index;
+      });
+      dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === index)));
+      active = index;
+    };
+
+    dots.forEach((dot, i) =>
+      dot.addEventListener('click', () => {
+        stopped = true;
+        show(i);
+      }),
+    );
+    card.addEventListener('pointerenter', () => (hovered = true));
+    card.addEventListener('pointerleave', () => (hovered = false));
+    card.addEventListener('focusin', () => (focused = true));
+    card.addEventListener('focusout', () => (focused = false));
+
+    setInterval(() => {
+      if (stopped || hovered || focused || reducedMotion.matches || document.hidden) {
+        return;
+      }
+      show((active + 1) % slides.length);
+    }, INTERVAL_MS);
+  }
+</script>
 
 <style>
   .demo-card {
@@ -188,6 +264,74 @@ const allLinks: NonNullable<Props['links']> = [
       &:hover {
         transform: scale(1.05);
       }
+    }
+  }
+
+  .demo-card-slideshow {
+    position: relative;
+    height: 100%;
+  }
+
+  /* A fade changes only opacity, so it runs whatever the motion preference */
+  .demo-card-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity var(--duration-slow) var(--ease-in-out);
+
+    &[data-active="true"] {
+      opacity: 1;
+    }
+  }
+
+  .demo-card-dots {
+    position: absolute;
+    inset-block-end: var(--space-3xs);
+    inset-inline: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  /* A 24px target around a small dot drawn by ::before */
+  .demo-card-dot {
+    display: grid;
+    place-items: center;
+    inline-size: 24px;
+    block-size: 24px;
+    padding: 0;
+    border: none;
+    border-radius: 9999px;
+    background: none;
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      inline-size: 10px;
+      block-size: 10px;
+      border: 2px solid var(--color-white);
+      border-radius: 9999px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color var(--duration-fast) var(--ease-out);
+    }
+
+    &[aria-pressed="true"]::before {
+      background-color: var(--color-white);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover::before {
+        background-color: var(--color-white);
+      }
+    }
+
+    &:active::before {
+      scale: 0.9;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: -2px;
     }
   }
 

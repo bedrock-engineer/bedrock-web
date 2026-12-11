@@ -7,6 +7,7 @@ const SITE = import.meta.env.SITE;
 import kaiTakCesium from "../assets/hk_kaitak_cesium.webp";
 import broXmlApp from "../assets/bro-viewer.png";
 import amsterdamNoord from "../assets/nl-amsterdam-noord.webp";
+import amsterdamNoordGroundModel from "../assets/amsterdam-noord_iaeg2026-soft-soil-egm_bim-cpts-sbtn-3d.webp";
 import geotop from "../assets/geotop-fences.png";
 import antwerpen from "../assets/antwerpen.png";
 import broCpt from "../assets/bro-cpt.png";
@@ -45,6 +46,13 @@ export interface DemoLink {
   detail?: string;
 }
 
+// An image after the card's own one; the card cycles through them as a slideshow
+export interface DemoSlide {
+  image: ImageMetadata;
+  alt: string;
+  href?: string;
+}
+
 export interface Demo {
   id: string;
   title: string;
@@ -54,6 +62,7 @@ export interface Demo {
   linkText?: string;
   image: ImageMetadata;
   imageAlt?: string;
+  slides?: DemoSlide[];
   badge?: string;
   links?: DemoLink[];
   country?: Country;
@@ -142,14 +151,21 @@ export const demos: Demo[] = [
         detail: "GIS",
       },
       {
-        href: "https://app.speckle.systems/projects/d083a8bd5c/models/all",
-        label: "Explore Speckle demo",
-        detail: "BIM",
+        href: "https://bedrock-engineer.github.io/iaeg2026-soft-soil-egm/",
+        label: "Explore ground model demo",
+        detail: "GIS",
       },
     ],
     image: amsterdamNoord,
     imageAlt:
       "Amsterdam Noord in 3D: interpreted CPTs, the Overhoeks towers and the EYE film museum",
+    slides: [
+      {
+        image: amsterdamNoordGroundModel,
+        alt: "Amsterdam Noord ground model: interpreted CPTs and soil behavior type volumes under a BIM model's foundations, among the 3D buildings",
+        href: "https://bedrock-engineer.github.io/iaeg2026-soft-soil-egm/",
+      },
+    ],
     country: "NL",
     type: ["Web app", "GIS", "BIM"],
     sourceData: ["BRO-XML"],
