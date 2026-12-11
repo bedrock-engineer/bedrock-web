@@ -158,8 +158,8 @@ export const demos: Demo[] = [
       },
     ],
     country: "NL",
-    sourceData: ["BRO-XML"],
-    gm: ["Geotechnical", "Geological"],
+    sourceData: ["BRO-XML", "NetCDF"],
+    gm: ["Voxel", "Geological", "Geotechnical"],
   },
   {
     id: "geotop-voxels-cesium",
