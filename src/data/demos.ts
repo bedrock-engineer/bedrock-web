@@ -83,12 +83,10 @@ export const demos: Demo[] = [
       {
         href: `${SITE}/hk-kaitak`,
         label: "Explore CesiumJS demo",
-        detail: "GIS",
       },
       {
         href: "https://speckle.bedrock.engineer/projects/aa7ceaba47/models/all",
         label: "Explore Speckle demo",
-        detail: "BIM",
       },
     ],
     image: kaiTakCesium,
@@ -148,12 +146,10 @@ export const demos: Demo[] = [
       {
         href: `${SITE}/nl-amsterdam-noord`,
         label: "Explore CesiumJS demo",
-        detail: "GIS",
       },
       {
         href: "https://bedrock-engineer.github.io/iaeg2026-soft-soil-egm/",
         label: "Explore ground model demo",
-        detail: "GIS",
       },
     ],
     image: amsterdamNoord,

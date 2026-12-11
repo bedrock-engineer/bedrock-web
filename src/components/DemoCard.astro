@@ -52,18 +52,10 @@ const tagAttrs = id
     }
   : {};
 
-// The same tags the filter bar on /demos filters on, in its order, minus those a link already
-// shows as its subtitle, e.g. GIS and BIM on a card with both a CesiumJS and a Speckle demo
-const allTags = new Set([
-  country,
-  ...(type ?? []),
-  ...(sourceData ?? []),
-  ...(gm ?? []),
-]);
-const linkDetails = new Set((links ?? []).map((link) => link.detail));
-const tags = [...allTags].filter(
-  (tag): tag is string => Boolean(tag) && !linkDetails.has(tag),
-);
+// The same tags the filter bar on /demos filters on, in its order
+const tags = [
+  ...new Set([country, ...(type ?? []), ...(sourceData ?? []), ...(gm ?? [])]),
+].filter((tag): tag is string => Boolean(tag));
 
 // The card's own image and any extra slides; with more than one, the card cycles through them
 const allSlides = image
@@ -140,15 +132,7 @@ const allLinks: NonNullable<Props['links']> = [
           {allLinks.map((link) => (
             <Link href={link.href} variant="arrow">
               {link.label}
-              {link.detail && (
-                <span class="demo-card-link-detail">
-                  {allTags.has(link.detail) ? (
-                    <span class="demo-card-tag">{link.detail}</span>
-                  ) : (
-                    link.detail
-                  )}
-                </span>
-              )}
+              {link.detail && <span class="demo-card-link-detail">{link.detail}</span>}
             </Link>
           ))}
         </div>
