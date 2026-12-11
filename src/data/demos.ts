@@ -18,7 +18,6 @@ import ifcGeoreferencer from "../assets/ifc-georeferencer.png";
 import tnw from "../assets/tnw.png";
 
 export type Country = "NL" | "UK" | "HK" | "NO" | "NZ" | "BE";
-export type DemoType = "BIM" | "GIS" | "Web app";
 export type SourceData =
   | "BRO-XML"
   | "GEF"
@@ -66,7 +65,6 @@ export interface Demo {
   badge?: string;
   links?: DemoLink[];
   country?: Country;
-  type: DemoType[];
   sourceData: SourceData[];
   gm: GroundModel[];
 }
@@ -91,7 +89,6 @@ export const demos: Demo[] = [
     ],
     image: kaiTakCesium,
     country: "HK",
-    type: ["Web app", "GIS", "BIM"],
     sourceData: ["AGS"],
     gm: ["Geotechnical"],
   },
@@ -106,7 +103,6 @@ export const demos: Demo[] = [
     links: [{ href: "/nl/bro-xml", label: "What we build with BRO/XML (Dutch)" }],
     image: broXmlApp,
     country: "NL",
-    type: ["Web app"],
     sourceData: ["GEF", "BRO-XML"],
     gm: ["Geotechnical", "Geological"],
   },
@@ -131,7 +127,6 @@ export const demos: Demo[] = [
     ],
     image: ifcGeoreferencer,
     imageAlt: "IFC model placed on a map in the IFC Georeferencer browser tool",
-    type: ["Web app", "BIM"],
     sourceData: ["IFC"],
     gm: ["Structural"],
   },
@@ -163,7 +158,6 @@ export const demos: Demo[] = [
       },
     ],
     country: "NL",
-    type: ["Web app", "GIS", "BIM"],
     sourceData: ["BRO-XML"],
     gm: ["Geotechnical", "Geological"],
   },
@@ -178,7 +172,6 @@ export const demos: Demo[] = [
     links: [{ href: "/voxels", label: "More about our voxel work" }],
     image: geotop,
     country: "NL",
-    type: ["Web app", "GIS"],
     sourceData: ["NetCDF"],
     gm: ["Voxel", "Geological"],
   },
@@ -192,7 +185,6 @@ export const demos: Demo[] = [
     linkText: "Explore CesiumJS demo",
     image: antwerpen,
     country: "BE",
-    type: ["Web app", "GIS"],
     sourceData: ["NetCDF"],
     gm: ["Voxel", "Geological"],
   },
@@ -214,7 +206,6 @@ export const demos: Demo[] = [
     imageAlt:
       "Ten noorden van de Waddeneilanden ground model as 3D voxels in CesiumJS",
     country: "NL",
-    type: ["Web app", "GIS"],
     sourceData: ["SEG-Y"],
     gm: ["Voxel", "Geological"],
   },
@@ -228,7 +219,6 @@ export const demos: Demo[] = [
     linkText: "Explore MapLibre demo",
     image: broCpt,
     country: "NL",
-    type: ["Web app", "GIS"],
     sourceData: ["BRO-XML"],
     gm: ["Geotechnical"],
   },
@@ -250,7 +240,6 @@ export const demos: Demo[] = [
     imageAlt:
       "Emerald FRE16 sensitive clay probability overlay on Norwegian terrain in CesiumJS",
     country: "NO",
-    type: ["Web app", "GIS"],
     sourceData: ["CSV"],
     gm: ["Geophysical", "Geotechnical"],
   },
@@ -265,7 +254,6 @@ export const demos: Demo[] = [
     image: wekaHills,
     imageAlt: "Weka Hills project in Speckle",
     country: "NZ",
-    type: ["BIM"],
     sourceData: ["AGS"],
     gm: ["Geological"],
   },
@@ -296,7 +284,6 @@ export const demos: Demo[] = [
     imageAlt:
       "Building model of the De Zalmhaven along with foundation and GeoTOP voxel model in Speckle",
     country: "NL",
-    type: ["BIM"],
     sourceData: ["NetCDF"],
     gm: ["Voxel", "Geological"],
   },
@@ -313,7 +300,6 @@ export const demoItems = demos.filter((d) => d.category === "demo");
 
 const canonicalOrder = {
   country: ["NL", "UK", "HK", "NO", "NZ", "BE"] satisfies Country[],
-  type: ["BIM", "GIS", "Web app"] satisfies DemoType[],
   sourceData: [
     "BRO-XML",
     "GEF",
@@ -342,10 +328,6 @@ export const availableTags = {
     demoItems.map((d) => d.country).filter((c): c is Country => c !== undefined),
     canonicalOrder.country,
   ),
-  type: inUse(
-    demoItems.flatMap((d) => d.type),
-    canonicalOrder.type,
-  ),
   sourceData: inUse(
     demoItems.flatMap((d) => d.sourceData),
     canonicalOrder.sourceData,
@@ -358,7 +340,6 @@ export const availableTags = {
 
 export const tagDimensions = [
   { key: "country", label: "Country" },
-  { key: "type", label: "Type" },
   { key: "sourceData", label: "Source data" },
   { key: "gm", label: "Ground model" },
 ] as const;

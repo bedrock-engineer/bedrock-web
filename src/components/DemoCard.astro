@@ -17,7 +17,6 @@ export interface Props {
   badge?: string;
   class?: string;
   country?: string;
-  type?: string[];
   sourceData?: string[];
   gm?: string[];
 }
@@ -36,7 +35,6 @@ const {
   badge,
   class: className,
   country,
-  type,
   sourceData,
   gm,
 } = Astro.props;
@@ -45,7 +43,6 @@ const tagAttrs = id
   ? {
       'data-demo-id': id,
       'data-country': country ?? '',
-      'data-type': (type ?? []).join(','),
       'data-source-data': (sourceData ?? []).join(','),
       'data-gm': (gm ?? []).join(','),
       style: `view-transition-name: demo-${id};`,
@@ -53,9 +50,9 @@ const tagAttrs = id
   : {};
 
 // The same tags the filter bar on /demos filters on, in its order
-const tags = [
-  ...new Set([country, ...(type ?? []), ...(sourceData ?? []), ...(gm ?? [])]),
-].filter((tag): tag is string => Boolean(tag));
+const tags = [...new Set([country, ...(sourceData ?? []), ...(gm ?? [])])].filter(
+  (tag): tag is string => Boolean(tag),
+);
 
 // The card's own image and any extra slides; with more than one, the card cycles through them
 const allSlides = image
