@@ -6,7 +6,6 @@ const SITE = import.meta.env.SITE;
 
 import kaiTakCesium from "../assets/hk_kaitak_cesium.webp";
 import broXmlApp from "../assets/bro-viewer.png";
-import gefApp from "../assets/gef.webp";
 import amsterdamNoord from "../assets/nl-amsterdam-noord.webp";
 import geotop from "../assets/geotop-fences.png";
 import antwerpen from "../assets/antwerpen.png";
@@ -90,33 +89,19 @@ export const demos: Demo[] = [
     gm: ["Geotechnical"],
   },
   {
-    id: "bro-xml-viewer",
-    title: "BRO/XML File Viewer",
+    id: "gef-bro-xml-viewer",
+    title: "GEF & BRO/XML Viewer",
     description:
-      "Free web-based viewer for BRO/XML (Basisregistratie Ondergrond) files. Upload and visualize CPT, geotechnical borehole and lab analysis, and geological borehole data in your browser.",
+      "Free web-based viewer for GEF (Geotechnical Exchange Format) and BRO/XML (Basisregistratie Ondergrond) files. Upload and visualize CPT, geotechnical borehole and lab analysis, and geological borehole data in your browser.",
     category: "tool",
     href: "https://bro.bedrock.engineer",
-    linkText: "Open BRO/XML viewer",
+    linkText: "Open GEF & BRO/XML viewer",
     links: [{ href: "/nl/bro-xml", label: "What we build with BRO/XML (Dutch)" }],
     image: broXmlApp,
     country: "NL",
     type: ["Web app"],
-    sourceData: ["BRO-XML"],
+    sourceData: ["GEF", "BRO-XML"],
     gm: ["Geotechnical", "Geological"],
-  },
-  {
-    id: "gef-viewer",
-    title: "GEF File Viewer",
-    description:
-      "Free web-based viewer for GEF (Geotechnical Exchange Format) files. Upload and visualize CPT and bore data in your browser.",
-    category: "tool",
-    href: "https://gef.bedrock.engineer",
-    linkText: "Open GEF viewer",
-    image: gefApp,
-    country: "NL",
-    type: ["Web app"],
-    sourceData: ["GEF"],
-    gm: ["Geotechnical"],
   },
   {
     id: "ifc-georeferencer",

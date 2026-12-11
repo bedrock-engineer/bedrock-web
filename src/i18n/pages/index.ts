@@ -23,13 +23,12 @@ export const ui = {
     whatWeDo: {
       heading: "What We Build",
       intro:
-        "Most geotechnical data sits in reports and bespoke file formats that only specialist software can open. We turn it into structured data, so you can see it in the browser, query it, rerun calculations on it, and script workflows with it.",
+        "Most geotechnical data sits in reports and file formats that only specialist software can open. We turn it into structured data you can query, rerun calculations on, and use in scripts and other tools.",
       subheading: "For example:",
       items: [
-        "Convert borehole and CPT data from specialist-only formats (AGS, GEF, gINT) into open, queryable databases that work in QGIS, the browser, and your other tools",
-        "Build web apps that bring CPT data, analysis models (Plaxis, Deltares D-Series), and 3D maps into the browser",
-        "Integrate ground investigation data into your digital twin",
-        "Automate the data flow between QGIS, BIM tools, and databases, so no one moves files by hand",
+        "Convert AGS, GEF and gINT files into open databases that QGIS, Python and web apps read directly",
+        "Build web apps that show CPT data, Plaxis and D-Series results, and 3D ground models in the browser",
+        "Automate the data flow between GIS, BIM tools and databases, so no one moves files by hand",
       ],
       link: "Our services",
       logoLayers: {
@@ -125,13 +124,12 @@ export const ui = {
     whatWeDo: {
       heading: "Wat we bouwen",
       intro:
-        "De meeste geotechnische data zit in rapporten en bestandsformaten die alleen specialistische software kan openen. Wij zetten die om in gestructureerde data, zodat je die in de browser kunt bekijken, kunt bevragen, berekeningen opnieuw kunt uitvoeren en workflows kunt scripten.",
+        "De meeste geotechnische data zit in rapporten en bestandsformaten die alleen specialistische software kan openen. Wij zetten die om in gestructureerde data die je kunt bevragen, waarmee je berekeningen opnieuw kunt uitvoeren en die je in scripts en andere tools kunt gebruiken.",
       subheading: "Bijvoorbeeld:",
       items: [
-        "Boor- en sonderingsdata uit specialistische formaten (GEF, gINT) omzetten naar open, doorzoekbare databases die werken in QGIS, de browser en je andere tools",
-        "Webapps bouwen die CPT-data, analysemodellen (Plaxis, Deltares D-Series) en 3D-kaarten in de browser brengen",
-        "Grondonderzoeksdata in je digital twin integreren, naast de rest van het asset",
-        "De datastroom tussen QGIS, BIM-tools en databases automatiseren, zodat niemand handmatig bestanden verplaatst",
+        "GEF- en gINT-bestanden omzetten naar open databases die QGIS, Python en webapps direct kunnen lezen",
+        "Webapps bouwen die sonderingen, Plaxis- en D-Series-resultaten en 3D-grondmodellen in de browser tonen",
+        "De datastroom tussen GIS, BIM-tools en databases automatiseren, zodat niemand handmatig bestanden verplaatst",
       ],
       link: "Onze diensten",
       logoLayers: {
