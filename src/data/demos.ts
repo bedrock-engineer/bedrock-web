@@ -254,7 +254,7 @@ export const demos: Demo[] = [
     image: wekaHills,
     imageAlt: "Weka Hills project in Speckle",
     country: "NZ",
-    sourceData: ["AGS"],
+    sourceData: ["CSV"],
     gm: ["Geological"],
   },
   {
