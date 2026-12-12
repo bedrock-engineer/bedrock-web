@@ -7,6 +7,7 @@ const SITE = import.meta.env.SITE;
 import kaiTakCesium from "../assets/hk_kaitak_cesium.webp";
 import broXmlApp from "../assets/bro-viewer.png";
 import amsterdamNoord from "../assets/nl-amsterdam-noord.webp";
+import amsterdamNoordGroundModel from "../assets/amsterdam-noord_iaeg2026-soft-soil-egm_bim-cpts-sbtn-3d.webp";
 import geotop from "../assets/geotop-fences.png";
 import antwerpen from "../assets/antwerpen.png";
 import broCpt from "../assets/bro-cpt.png";
@@ -17,7 +18,6 @@ import ifcGeoreferencer from "../assets/ifc-georeferencer.png";
 import tnw from "../assets/tnw.png";
 
 export type Country = "NL" | "UK" | "HK" | "NO" | "NZ" | "BE";
-export type DemoType = "BIM" | "GIS" | "Web app";
 export type SourceData =
   | "BRO-XML"
   | "GEF"
@@ -45,6 +45,13 @@ export interface DemoLink {
   detail?: string;
 }
 
+// An image after the card's own one; the card cycles through them as a slideshow
+export interface DemoSlide {
+  image: ImageMetadata;
+  alt: string;
+  href?: string;
+}
+
 export interface Demo {
   id: string;
   title: string;
@@ -54,10 +61,10 @@ export interface Demo {
   linkText?: string;
   image: ImageMetadata;
   imageAlt?: string;
+  slides?: DemoSlide[];
   badge?: string;
   links?: DemoLink[];
   country?: Country;
-  type: DemoType[];
   sourceData: SourceData[];
   gm: GroundModel[];
 }
@@ -74,17 +81,14 @@ export const demos: Demo[] = [
       {
         href: `${SITE}/hk-kaitak`,
         label: "Explore CesiumJS demo",
-        detail: "GIS",
       },
       {
         href: "https://speckle.bedrock.engineer/projects/aa7ceaba47/models/all",
         label: "Explore Speckle demo",
-        detail: "BIM",
       },
     ],
     image: kaiTakCesium,
     country: "HK",
-    type: ["Web app", "GIS", "BIM"],
     sourceData: ["AGS"],
     gm: ["Geotechnical"],
   },
@@ -99,7 +103,6 @@ export const demos: Demo[] = [
     links: [{ href: "/nl/bro-xml", label: "What we build with BRO/XML (Dutch)" }],
     image: broXmlApp,
     country: "NL",
-    type: ["Web app"],
     sourceData: ["GEF", "BRO-XML"],
     gm: ["Geotechnical", "Geological"],
   },
@@ -124,7 +127,6 @@ export const demos: Demo[] = [
     ],
     image: ifcGeoreferencer,
     imageAlt: "IFC model placed on a map in the IFC Georeferencer browser tool",
-    type: ["Web app", "BIM"],
     sourceData: ["IFC"],
     gm: ["Structural"],
   },
@@ -139,21 +141,25 @@ export const demos: Demo[] = [
       {
         href: `${SITE}/nl-amsterdam-noord`,
         label: "Explore CesiumJS demo",
-        detail: "GIS",
       },
       {
-        href: "https://app.speckle.systems/projects/d083a8bd5c/models/all",
-        label: "Explore Speckle demo",
-        detail: "BIM",
+        href: "https://bedrock-engineer.github.io/iaeg2026-soft-soil-egm/",
+        label: "Explore ground model demo",
       },
     ],
     image: amsterdamNoord,
     imageAlt:
       "Amsterdam Noord in 3D: interpreted CPTs, the Overhoeks towers and the EYE film museum",
+    slides: [
+      {
+        image: amsterdamNoordGroundModel,
+        alt: "Amsterdam Noord ground model: interpreted CPTs and soil behavior type volumes under a BIM model's foundations, among the 3D buildings",
+        href: "https://bedrock-engineer.github.io/iaeg2026-soft-soil-egm/",
+      },
+    ],
     country: "NL",
-    type: ["Web app", "GIS", "BIM"],
-    sourceData: ["BRO-XML"],
-    gm: ["Geotechnical", "Geological"],
+    sourceData: ["BRO-XML", "NetCDF"],
+    gm: ["Voxel", "Geological", "Geotechnical"],
   },
   {
     id: "geotop-voxels-cesium",
@@ -166,7 +172,6 @@ export const demos: Demo[] = [
     links: [{ href: "/voxels", label: "More about our voxel work" }],
     image: geotop,
     country: "NL",
-    type: ["Web app", "GIS"],
     sourceData: ["NetCDF"],
     gm: ["Voxel", "Geological"],
   },
@@ -180,15 +185,14 @@ export const demos: Demo[] = [
     linkText: "Explore CesiumJS demo",
     image: antwerpen,
     country: "BE",
-    type: ["Web app", "GIS"],
     sourceData: ["NetCDF"],
     gm: ["Voxel", "Geological"],
   },
   {
     id: "tnw-cesium",
-    title: "Ten noorden van de Waddeneilanden",
+    title: "Offshore Wind Farm TNW",
     description:
-      "The integrated ground model for Ten noorden van de Waddeneilanden, an offshore wind zone north of the Wadden Islands, rendered as 3D Tiles Voxels in CesiumJS. Geological units on a 25×25×0.1 m grid, from the quantitative ground model built by NGI and SAND Geophysics for the Netherlands Enterprise Agency (RVO).",
+      "The integrated ground model of Ten noorden van de Waddeneilanden, an offshore wind farm zone north of the Wadden Islands that has yet to go out to tender. Built by NGI and SAND Geophysics for the Netherlands Enterprise Agency (RVO), shown as 3D Tiles voxels in CesiumJS: 25×25×0.1 m cells with their geotechnical unit and CPT values (qc, fs, u2).",
     category: "demo",
     href: "https://tnw.bedrock.engineer",
     linkText: "Explore CesiumJS demo",
@@ -202,9 +206,8 @@ export const demos: Demo[] = [
     imageAlt:
       "Ten noorden van de Waddeneilanden ground model as 3D voxels in CesiumJS",
     country: "NL",
-    type: ["Web app", "GIS"],
     sourceData: ["SEG-Y"],
-    gm: ["Voxel", "Geological"],
+    gm: ["Voxel", "Geological", "Geotechnical"],
   },
   {
     id: "bro-cpt-maplibre",
@@ -216,7 +219,6 @@ export const demos: Demo[] = [
     linkText: "Explore MapLibre demo",
     image: broCpt,
     country: "NL",
-    type: ["Web app", "GIS"],
     sourceData: ["BRO-XML"],
     gm: ["Geotechnical"],
   },
@@ -238,7 +240,6 @@ export const demos: Demo[] = [
     imageAlt:
       "Emerald FRE16 sensitive clay probability overlay on Norwegian terrain in CesiumJS",
     country: "NO",
-    type: ["Web app", "GIS"],
     sourceData: ["CSV"],
     gm: ["Geophysical", "Geotechnical"],
   },
@@ -253,8 +254,7 @@ export const demos: Demo[] = [
     image: wekaHills,
     imageAlt: "Weka Hills project in Speckle",
     country: "NZ",
-    type: ["BIM"],
-    sourceData: ["AGS"],
+    sourceData: ["CSV"],
     gm: ["Geological"],
   },
   {
@@ -284,7 +284,6 @@ export const demos: Demo[] = [
     imageAlt:
       "Building model of the De Zalmhaven along with foundation and GeoTOP voxel model in Speckle",
     country: "NL",
-    type: ["BIM"],
     sourceData: ["NetCDF"],
     gm: ["Voxel", "Geological"],
   },
@@ -301,7 +300,6 @@ export const demoItems = demos.filter((d) => d.category === "demo");
 
 const canonicalOrder = {
   country: ["NL", "UK", "HK", "NO", "NZ", "BE"] satisfies Country[],
-  type: ["BIM", "GIS", "Web app"] satisfies DemoType[],
   sourceData: [
     "BRO-XML",
     "GEF",
@@ -330,10 +328,6 @@ export const availableTags = {
     demoItems.map((d) => d.country).filter((c): c is Country => c !== undefined),
     canonicalOrder.country,
   ),
-  type: inUse(
-    demoItems.flatMap((d) => d.type),
-    canonicalOrder.type,
-  ),
   sourceData: inUse(
     demoItems.flatMap((d) => d.sourceData),
     canonicalOrder.sourceData,
@@ -346,7 +340,6 @@ export const availableTags = {
 
 export const tagDimensions = [
   { key: "country", label: "Country" },
-  { key: "type", label: "Type" },
   { key: "sourceData", label: "Source data" },
   { key: "gm", label: "Ground model" },
 ] as const;

@@ -174,12 +174,11 @@ const pageUrl = new URL("/demos", Astro.site);
   <Footer />
 
   <script>
-    const dims = ["country", "type", "sourceData", "gm"] as const;
+    const dims = ["country", "sourceData", "gm"] as const;
     type Dim = (typeof dims)[number];
 
     const filters: Record<Dim, Set<string>> = {
       country: new Set(),
-      type: new Set(),
       sourceData: new Set(),
       gm: new Set(),
     };
