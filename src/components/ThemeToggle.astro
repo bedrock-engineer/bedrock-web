@@ -227,6 +227,13 @@ const trianglePath = `M${length / 2} 0 L${length} ${altitude} L0 ${altitude} Z`;
       outline: 2px solid transparent;
     }
 
+    /* Chromium's SVG stylesheet rings every focused SVG element on :focus,
+       not :focus-visible, so a mouse click left a white box around the
+       button. Keyboard focus keeps the ring above. */
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+
     @media (hover: hover) and (pointer: fine) {
       &:hover .tri-bg {
         fill: var(--gray-7);
