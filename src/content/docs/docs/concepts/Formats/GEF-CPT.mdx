@@ -5,9 +5,11 @@ author: "Jules Blom"
 date: "2025-08-22"
 ---
 import { LinkCard } from '@astrojs/starlight/components';
+import SpecTable from '../../../../../components/SpecTable.astro';
+import spec from '../../../../../data/gef-spec.json';
 
 The GEF-CPT format is a legacy text-based data exchange format for Cone Penetration Test (CPT) data, primarily used in the Netherlands and Belgium.
-It was created in 1999 to solve interoperability problems in Dutch geotechnical practice, it replaced a proliferation of proprietary formats.
+It was created in 1999 to solve interoperability problems in Dutch geotechnical practice, and replaced a proliferation of proprietary formats.
 The format is no longer maintained and is technically outdated, but it remains in use due to extensive legacy data and support for it in engineering software.
 
 <LinkCard
@@ -22,7 +24,8 @@ A GEF-CPT file consists of a **Header** and a **Datablock**.
 
 The **Header** contains structured metadata using keywords that start with `#`, defining properties from file format version (`#GEFID`) to equipment specifications (`#MEASUREMENTVAR`) and coordinate systems (`#XYID`, `#ZID`). The header ends with `#EOH` (End of Header)
 
-After it comes the **Datablock**, plain tabular data with penetration depth and cone resistance as mandatory columns 1 and 2, followed by optional measurements like friction, pore pressure, or inclination.
+After it comes the **Datablock**, plain tabular data with penetration length and cone resistance as mandatory columns, and optional measurements like friction, pore pressure, or inclination.
+What a column holds is defined by its [quantity number](#column-quantities), not by its position or name.
 
 This text-based structure makes GEF files _human-readable_<sup>1</sup> while ensuring machine parsing compatibility across different software platforms.
 GEF suffers from fragmentation between different ground investigation companies and software, so files aren't reliably interoperable without adaptation.
@@ -459,18 +462,60 @@ GEF suffers from fragmentation between different ground investigation companies 
     </g>
 </svg>
 
+## Versions
+
+| Version | Date           | Main changes                                                                                                                                                                           |
+| ------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0.0   | June 1999      | First version. The report type is in `#PROCEDURECODE`                                                                                                                                  |
+| 1.1.0   | November 2000  | The report type is in `#REPORTCODE`. `#ZID` and the fixed horizontal level (`#MEASUREMENTTEXT` 9) become compulsory. `#PARENT` and `#CHILD` link files                                    |
+| 1.1.1   | September 2002 | Codes for how the location and height were determined (`#MEASUREMENTTEXT` 42 and 43)                                                                                                   |
+| 1.1.2   | September 2006 | Inclination in X and Y direction, electric conductivity and magnetic field (quantities 21 to 23 and 31 to 36)                                                                           |
+| 1.1.3   | Around 2018    | Not by the original authors: [additions for the BRO](#gef-113-retrofit-for-bro-compatibility)                                                                                          |
+
+The version is in `#REPORTCODE = GEF-CPT-Report, 1, 1, 2`.
+`#GEFID` is something else: the version of GEF itself, which is 1.0.0 or 1.1.0.
+
+In practice the version says little about the contents of a file. Files with version 1.1.2 can have the fields of 1.1.3, for example.
+
 ## Header Keywords
 
 ### Required
 
-<iframe width="100%" height="260" style="height:260px" frameborder="0"
-  src="https://observablehq.com/embed/@julesblm/geotechnical-exchange-format-gef-cpt@678?cells=requiredKeywords"></iframe>
+| Keyword                               | Meaning                                                                       |
+| ------------------------------------- | ----------------------------------------------------------------------------- |
+| `#GEFID`                              | Version of GEF                                                                |
+| `#REPORTCODE`                         | Report type and version. `#PROCEDURECODE` in version 1.0.0                    |
+| `#COLUMN`                             | Number of columns in the data block                                           |
+| `#COLUMNINFO`                         | Unit, name and quantity number of a column; one line per column               |
+| `#LASTSCAN`                           | Number of rows in the data block                                              |
+| `#COMPANYID`                          | Company that did the test: name, number (such as a VAT number), country code  |
+| `#FILEOWNER`                          | Person responsible for the file                                               |
+| `#FILEDATE`                           | Date of the file: year, month, day                                            |
+| `#PROJECTID`                          | Project number                                                                |
+| `#TESTID`                             | Name of the test                                                              |
+| `#ZID`                                | Height of the fixed horizontal level. From version 1.1.0                      |
+| `#MEASUREMENTTEXT` 9                  | What the fixed horizontal level is, usually ground level. From version 1.1.0  |
+| `#EOH`                                | End of the header                                                             |
 
 
 ### Optional
 
-<iframe width="100%" height="489" style="height:489px" frameborder="0"
-  src="https://observablehq.com/embed/@julesblm/geotechnical-exchange-format-gef-cpt@678?cells=optionalKeywords"></iframe>
+| Keyword                      | Meaning                                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------------------- |
+| `#XYID`                      | Coordinates of the test                                                                   |
+| `#STARTDATE`, `#STARTTIME`   | Start of the test                                                                         |
+| `#MEASUREMENTVAR`            | Numbers about the test and the equipment                                                  |
+| `#MEASUREMENTTEXT`           | Texts about the test and the equipment                                                    |
+| `#COLUMNVOID`                | Value that means "no value" in a column                                                   |
+| `#COLUMNMINMAX`              | Lowest and highest value of a column                                                      |
+| `#COLUMNSEPARATOR`           | Character between columns. Default: a space                                               |
+| `#RECORDSEPARATOR`           | Character at the end of a row. Default: a line break                                      |
+| `#COLUMNTEXT`                | Whether rows can end with a text                                                          |
+| `#DATAFORMAT`                | Always `ASCII` in a GEF-CPT-Report                                                        |
+| `#REPORTDATAFORMAT`          | How to print a column, in FORTRAN notation                                                |
+| `#PROCEDURECODE`             | Procedure of the company that did the test                                                |
+| `#SPECIMENVAR`               | Soil layers of the pre-excavated part: depth, and soil name according to NEN 5104         |
+| `#PARENT`, `#CHILD`          | [Links to other files](#links-to-other-files), such as dissipation tests                  |
 
 
 
@@ -482,23 +527,41 @@ Each measurement variable follows this format:
 
 `#MEASUREMENTVAR = [ID], [value], [unit], [description]`.
 
-The GEF specification reserves IDs 1-128 for standardized measurement variables. Users can define custom measurement variables using IDs outside this range.
+The GEF specification reserves IDs 1-128 for standardized measurement variables. Users can define custom measurement variables using IDs 129-1500.
 
 Here follow the reserved IDs:
 
-<iframe width="100%" height="418" style="height:418px" frameborder="0"
-  src="https://observablehq.com/embed/@julesblm/geotechnical-exchange-format-gef-cpt@670?cells=viewof+measurementVariablesTable%2CmeasurementTextVariableOptions"></iframe>
+<SpecTable
+  caption="Measurement variables"
+  columns={[
+    { key: "id", label: "ID", mono: true },
+    { key: "description", label: "Description" },
+    { key: "dutch", label: "Dutch" },
+    { key: "unit", label: "Unit" },
+  ]}
+  rows={spec.cpt.variables}
+/>
 
 ### Measurement Text Variables
 
 Measurement Text Variables (`#MEASUREMENTTEXT`) store descriptive information using a standardized ID numbering system. Unlike measurement variables (which are numerical), these contain human-readable text describing the project, equipment, and procedures.
 
-`#MEASUREMENTTEXT = [ID], [text description]`
+`#MEASUREMENTTEXT = [ID], [text], [description]`
 
-The following are `#MEASUREMENTTEXT` IDs are standardized:
+IDs 1-128 are reserved here too, and 129-1500 are free to use.
+A comma inside a text has to be escaped as `\,`, but many files don't do that.
 
-<iframe width="100%" height="418px" style="height:418px" frameborder="0"
-  src="https://observablehq.com/embed/@julesblm/geotechnical-exchange-format-gef-cpt@678?cells=viewof+measurementTextVariablesTable%2CmeasurementTextCodes"></iframe>
+The following `#MEASUREMENTTEXT` IDs are standardized:
+
+<SpecTable
+  caption="Measurement texts"
+  columns={[
+    { key: "id", label: "ID", mono: true },
+    { key: "description", label: "Description" },
+    { key: "dutch", label: "Dutch" },
+  ]}
+  rows={spec.cpt.texts}
+/>
 
 ### Horizontal Reference System
 
@@ -512,10 +575,21 @@ The format is `#XYID = code, X, Y, deltaX, deltaY`
 
 For example, `#XYID = 31000, 79578.38, 424838.97, 0.02, 0.02` places the test at Dutch RD coordinates (79578.38, 424838.97) with ±2cm accuracy.
 
-This keyword enables places the test in real-world coordinates, which enables integration with GIS systems. This in turn enables integration of geotechnical data alongside structural or building models in spatial context.
+This places the test in real-world coordinates, so the data can be used in GIS systems and alongside structural or building models.
 
-<iframe width="100%" height="305" style="height:305px" frameborder="0"
-  src="https://observablehq.com/embed/@julesblm/geotechnical-exchange-format-gef-cpt@675?cells=horizontalCoordsTable"></iframe>
+<SpecTable
+  caption="Coordinate systems"
+  columns={[
+    { key: "code", label: "Code", mono: true },
+    { key: "name", label: "System" },
+    { key: "country", label: "Country" },
+    { key: "epsg", label: "EPSG", mono: true },
+  ]}
+  rows={spec.coordinateSystems}
+/>
+
+The spec calls 31001 "UTM-3N" and 31002 "UTM-9N". The 3 and 9 are the central meridians (3°E and 9°E), not the zones: these are UTM zones 31N and 32N in the ED50 datum, not in WGS 84.
+
 
 #### Local Coordinate Systems
 
@@ -533,27 +607,71 @@ The `#ZID` keyword defines the vertical reference system and surface elevation.
 It takes the format `#ZID = code, elevation, accuracy`.
 
 - The code identifies the height reference system
-- Elevation gives the surface level in meters relative to that datum
+- Elevation gives the height of the fixed horizontal level in meters relative to that datum
 - Accuracy specifies measurement precision.
 
-For example, `#ZID = 31000, +2.45, 0.02` means the CPT surface is 2.45 meters above [NAP](https://www.rijkswaterstaat.nl/zakelijk/open-data/normaal-amsterdams-peil) with ±2cm accuracy.
+For example, `#ZID = 31000, +2.45, 0.02` means the fixed horizontal level is 2.45 meters above [NAP](https://www.rijkswaterstaat.nl/zakelijk/open-data/normaal-amsterdams-peil) with ±2cm accuracy.
 
-All penetration depths are measured relative to this surface level.
+All penetration lengths are measured from this fixed horizontal level. `#MEASUREMENTTEXT` 9 says what it is: usually ground level, or the sea bed for tests offshore.
+Code `00000` is a local reference level, described in `#MEASUREMENTTEXT` 8.
+
 Proper height referencing enables integration with other geotechnical data, topographic surveys, and other construction models like BIM.
 
-<iframe width="100%" height="237" style="height:237px" frameborder="0"
-  src="https://observablehq.com/embed/@julesblm/geotechnical-exchange-format-gef-cpt@676?cells=verticalCoordsTable"></iframe>
+<SpecTable
+  caption="Height systems"
+  columns={[
+    { key: "code", label: "Code", mono: true },
+    { key: "abbreviation", label: "Datum" },
+    { key: "name", label: "System" },
+    { key: "country", label: "Country" },
+  ]}
+  rows={spec.heightSystems}
+/>
 
 ## Column Quantities
 
-Column Quantities are the standardized physical measurements that can appear in GEF-CPT data columns (`#COLUMNINFO`). Each has a unique ID number (1-36) that defines what the column contains.
+Column Quantities are the standardized physical measurements that can appear in GEF-CPT data columns (`#COLUMNINFO`). Each has a unique ID number (1-23 and 31-36) that defines what the column contains.
 
 For example `#COLUMNINFO = 3, MPa, pore pressure u2, 6` tells parsers: "Column 3 contains quantity 6 (u2 pore pressure) in MPa".
 
 The quantity system ensures a column labeled "6" always means "u2 pore pressure", regardless of which software created the file.
 
-<iframe width="100%" height="350" style="height:350px" frameborder="0"
-  src="https://observablehq.com/embed/@julesblm/geotechnical-exchange-format-gef-cpt@678?cells=columnQuantitiesTable"></iframe>
+<SpecTable
+  caption="Column quantities"
+  columns={[
+    { key: "id", label: "ID", mono: true },
+    { key: "description", label: "Description" },
+    { key: "dutch", label: "Dutch" },
+    { key: "unit", label: "Unit" },
+  ]}
+  rows={spec.cpt.quantities}
+/>
+
+Penetration length and cone resistance are compulsory.
+Temperature (39) is not in the spec, but files from the BRO use it.
+In [GEF-DISS](/docs/concepts/formats/gef-diss/) files, 21 is the time since the start of the dissipation test instead of an inclination.
+
+## Length, Depth and Elevation
+
+Three quantities are easily confused:
+
+- **Penetration length** (quantity 1) is the length of rod in the ground. It is not a depth, because the cone usually drifts from the vertical.
+- **Depth** (quantity 11) is penetration length corrected for inclination: the sum of each step in length × cos(inclination).
+- **Elevation** is the height relative to a datum such as NAP: the height in `#ZID` minus the depth.
+
+If the ground was pre-excavated, `#MEASUREMENTVAR` 13 gives the depth. The rows then either start at that depth, or have the void value for cone resistance down to it.
+
+## Links to Other Files
+
+A GEF file holds one test. `#CHILD` links a CPT to tests that belong to it, such as [dissipation tests](/docs/concepts/formats/gef-diss/), and `#PARENT` in the other file links back:
+
+```
+#CHILD = 1, DISS_1.GEF, 10.0, m, penetration length, 2
+#PARENT = CPT_100141.GEF, 10.0, m, penetration length, 1
+```
+
+The last number is the type of the file that is linked to: 1 is a CPT and 2 a dissipation test. The [GEF-DISS page](/docs/concepts/formats/gef-diss/#link-to-the-cpt) has all types.
+
 
 
 ## Technical Obsolescence
@@ -610,7 +728,7 @@ IMBRO/XML serves institutional governance; GEF remains established in workflows 
 
 ### GEF 1.1.3 (Retrofit for BRO compatibility)
 
-Version 1.1.3 was developed specifically for BRO compatibility by extending version 1.1.2 with additional `#MEASUREMENTTEXT` fields (101-128) to bridge legacy data formats with modern regulatory requirements. This extension was developed independently of Deltares and represents the final evolution of the GEF-CPT format before IMBRO/XML superseded it.
+Version 1.1.3 was developed specifically for BRO compatibility by extending version 1.1.2 with additional `#MEASUREMENTTEXT` (101-128) and `#MEASUREMENTVAR` (101-124 and 130) fields to bridge legacy data formats with modern regulatory requirements. This extension was developed independently of Deltares and represents the final evolution of the GEF-CPT format before IMBRO/XML superseded it.
 
 Information on GEF 1.1.3 is rather hard to find and I have yet to find a full 'official' spec for it. The best I've found so far is [CPTdata.nl GEF1.1.3 Release notes](https://www.cptdata.nl/downloads/gef113Releasenotes.pdf).
 [This official standard](https://www.nen.nl/media/PDFjes/Background_report_NPR-9998_for_liquefaction_in_webtool_2018-08.pdf) refers to the VOTB website for the GEF1.1.3 reference but I can't find it there.
@@ -627,18 +745,88 @@ Information on GEF 1.1.3 is rather hard to find and I have yet to find a full 'o
 
 ### BRO Measurement Text Additions
 
-<iframe width="100%" height="350" frameborder="0"
-  src="https://observablehq.com/embed/@julesblm/geotechnical-exchange-format-gef-cpt@682?cells=broMeasurmentTextAdditionsTable"></iframe>
+<SpecTable
+  caption="BRO measurement texts"
+  columns={[
+    { key: "id", label: "ID", mono: true },
+    { key: "description", label: "Description" },
+    { key: "dutch", label: "Dutch" },
+  ]}
+  rows={spec.cpt.broTexts}
+/>
 
 ### BRO Measurement Variables Additions
 
-<iframe width="100%" height="350" frameborder="0"
-  src="https://observablehq.com/embed/@julesblm/geotechnical-exchange-format-gef-cpt@679?cells=broMeasurmentVarAdditionsTable"></iframe>
+<SpecTable
+  caption="BRO measurement variables"
+  columns={[
+    { key: "id", label: "ID", mono: true },
+    { key: "description", label: "Description" },
+    { key: "dutch", label: "Dutch" },
+    { key: "unit", label: "Unit" },
+  ]}
+  rows={spec.cpt.broVariables}
+/>
+
+### VOTB Measurement Text Additions
+
+<SpecTable
+  caption="VOTB measurement texts"
+  columns={[
+    { key: "id", label: "ID", mono: true },
+    { key: "description", label: "Description" },
+    { key: "dutch", label: "Dutch" },
+  ]}
+  rows={spec.cpt.votbTexts}
+/>
 
 ### VOTB Measurement Variables Additions
 
-<iframe width="100%" height="213" frameborder="0"
-  src="https://observablehq.com/embed/@julesblm/geotechnical-exchange-format-gef-cpt@681?cells=votbMeasurmentVarAdditionsTable"></iframe>
+<SpecTable
+  caption="VOTB measurement variables"
+  columns={[
+    { key: "id", label: "ID", mono: true },
+    { key: "description", label: "Description" },
+    { key: "dutch", label: "Dutch" },
+    { key: "unit", label: "Unit" },
+  ]}
+  rows={spec.cpt.votbVariables}
+/>
+
+## Belgian Additions (DOV)
+
+Belgium has its own additions, from [Databank Ondergrond Vlaanderen](https://www.milieuinfo.be/confluence/x/5PQlC) (DOV).
+They use IDs that the spec leaves free, and are only documented in Dutch.
+Dutch and Belgian additions don't occur in the same file, but some of their IDs overlap: `#MEASUREMENTVAR` 130 is the cone diameter in a Dutch file and the penetration (indringing) in a Belgian one.
+
+<SpecTable
+  caption="DOV measurement texts"
+  columns={[
+    { key: "id", label: "ID", mono: true },
+    { key: "description", label: "Description" },
+  ]}
+  rows={spec.cpt.belgianTexts}
+/>
+
+<SpecTable
+  caption="DOV measurement variables"
+  columns={[
+    { key: "id", label: "ID", mono: true },
+    { key: "description", label: "Description" },
+    { key: "unit", label: "Unit" },
+  ]}
+  rows={spec.cpt.belgianVariables}
+/>
+
+<SpecTable
+  caption="DOV column quantities"
+  columns={[
+    { key: "id", label: "ID", mono: true },
+    { key: "description", label: "Description" },
+    { key: "unit", label: "Unit" },
+  ]}
+  rows={spec.cpt.belgianQuantities}
+/>
 
 ## Sources
 

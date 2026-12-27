@@ -5,12 +5,15 @@ author: "Jules Blom"
 date: "2025-08-22"
 ---
 import { LinkCard } from '@astrojs/starlight/components';
+import SpecTable from '../../../../../components/SpecTable.astro';
+import spec from '../../../../../data/gef-spec.json';
 
-GEF-BORE-Report is a legacy data exchange format for documenting and sharing borehole descriptions (boorbeschrijvingen) in the geotechnical engineering.
+GEF-BORE-Report is a legacy data exchange format for documenting and sharing borehole descriptions (boorbeschrijvingen) in geotechnical engineering.
 It provides a structured way to capture the visual and tactile observations made during drilling operations.
 
 It is commonly used in the Netherlands and Flanders (Belgium).
 The format is no longer maintained and technically outdated, but it remains in use due to extensive legacy data.
+There is one version, 1.0.0, from 2002. The spec is only available in Dutch, so most descriptions in the tables below are in Dutch too.
 
 
 <LinkCard
@@ -22,7 +25,7 @@ The format is no longer maintained and technically outdated, but it remains in u
 
 A GEF-BORE file consists of a **Header** and a **Datablock**.
 
-The **Header** contains structured metadata using keywords that start with `#`, defining properties from file format version (`#GEFID`) to drilling methods (`#MEASUREMENTTEXT`) and coordinate systems (`#XYID`, `#ZID`). Key header sections include column definitions (#COLUMNINFO), specimen documentation (`#SPECIMENVAR`, `#SPECIMENTEXT`), and measurement parameters (`#MEASUREMENTVAR`) for borehole geometry and groundwater data.
+The **Header** contains structured metadata using keywords that start with `#`, defining properties from file format version (`#GEFID`) to drilling methods (`#MEASUREMENTTEXT`) and coordinate systems (`#XYID`, `#ZID`). Key header sections include column definitions (`#COLUMNINFO`), specimen documentation (`#SPECIMENVAR`, `#SPECIMENTEXT`), and measurement parameters (`#MEASUREMENTVAR`) for borehole geometry and groundwater data.
 
 After it comes the **Datablock**, containing layer-by-layer soil descriptions with mandatory depth intervals and soil classifications, plus optional textual descriptions of each layer's characteristics, color, and composition.
 This text-based structure makes GEF-BORE files _human-readable_ while ensuring machine parsing compatibility across different geotechnical software platforms.
@@ -311,17 +314,80 @@ This text-based structure makes GEF-BORE files _human-readable_ while ensuring m
     </g>
 </svg>
 
+## Layer Descriptions
+
+Each row of the datablock is one layer. It starts with numbers, of which the depths of the top and bottom are compulsory, followed by up to three parts between quotes:
+
+```
+1.05;2.48;'Ks3g1';'DO TBR GR CA1 STZL';'Ondergrens scherp';!
+```
+
+1. The **soil**: `Ks3g1` is clay, strongly silty, slightly gravelly
+2. Codes for **other characteristics**: dark brown-grey, no calcium carbonate, with layers of sand
+3. **Remarks** in free text
+
+In practice files differ in how many parts they have, and where the remarks are.
+
+### Soil Codes
+
+With `#MEASUREMENTCODE = NEN5104` the soil has a code from the Dutch standard NEN 5104. It is made up of:
+
+- a main soil: `G` gravel, `K` clay, `L` loam, `V` peat or `Z` sand
+- a lower case letter for what is mixed in: `s` silty, `z` sandy, `k` clayey, `g` gravelly, `h` humic, or `m` for peat low in minerals
+- a number for how much of it there is, from 1 (slightly) to 4 (extremely)
+
+`Zs1h3` is sand, slightly silty, strongly humic.
+A code from the additional soils can follow it: `Zs1 GCZ` is glauconite sand. Two codes are not a soil: `NBE` could not be classified, and `GM` means there is no sample.
+
+<SpecTable
+  caption="Soil codes"
+  columns={[
+    { key: "code", label: "Code", mono: true },
+    { key: "text", label: "Description" },
+    { key: "kind", label: "Group" },
+  ]}
+  rows={spec.bore.soilCodes}
+/>
+
+### Codes for Other Characteristics
+
+Colours take up to three codes, which belong together: intensity, second colour and main colour. `DO TBR GR` is dark brown-grey ("donker bruin-grijs").
+
+<SpecTable
+  caption="Codes for other characteristics"
+  columns={[
+    { key: "code", label: "Code", mono: true },
+    { key: "text", label: "Description" },
+    { key: "kind", label: "Characteristic" },
+  ]}
+  rows={spec.bore.layerCodes}
+/>
+
+The GEF-BORE spec only lists the most common stratigraphic units. The others in this table are from TNO's [Stratigrafische Nomenclator](https://www.dinoloket.nl/stratigrafische-nomenclator).
+
+Some codes have more than one meaning. `BR` is the colour brown here, but also a code for the Formation of Breda.
+Files from [DINOloket](https://www.dinoloket.nl/) also use many codes that are not in the GEF-BORE spec.
+
 ## Measurement Variables
 
 Measurement variables (`#MEASUREMENTVAR`) in GEF-BORE-Report are optional numerical parameters that provide quantitative information about the borehole, drilling process, samples, and site conditions that cannot be captured in the main data block structure.
 
 `#MEASUREMENTVAR = ID, value, unit, description`
 
-The GEF-Bore specification reserves IDs 1-50 for standardized measurement variables.
+The GEF-Bore specification reserves IDs 1-128 for standardized measurement variables, of which those up to 50 have a meaning.
 Users can define custom measurement variables using IDs 129-1500.
 
-<iframe width="100%" height="350" style="height: 350px;" frameborder="0"
-  src="https://observablehq.com/embed/d092e8b87c9a9d78@457?cells=measurementVariablesTable"></iframe>
+<SpecTable
+  caption="Measurement variables"
+  columns={[
+    { key: "id", label: "ID", mono: true },
+    { key: "description", label: "Description" },
+    { key: "unit", label: "Unit" },
+  ]}
+  rows={spec.bore.variables}
+/>
+
+IDs 31 to 50 describe the [drilling segments](#drilling-methods).
 
 ## Measurement Text Variables
 
@@ -329,43 +395,79 @@ While measurement variables handle numerical data, measurement text variables st
 
 `#MEASUREMENTTEXT = ID, value, description`
 
-<iframe width="100%" height="418" style="height: 418px;" frameborder="0"
-  src="https://observablehq.com/embed/d092e8b87c9a9d78@457?cells=viewof+measurementTextVariablesTable%2CmeasurementTextStandardizedCodes"></iframe>
+<SpecTable
+  caption="Measurement texts"
+  columns={[
+    { key: "id", label: "ID", mono: true },
+    { key: "description", label: "Description" },
+  ]}
+  rows={spec.bore.texts}
+/>
 
-## Drilling Method Codes
+The spec contradicts itself about IDs 8 and 9: one of its tables calls 9 the local reference system. Its text and examples use 8 for that, and 9 for the fixed horizontal level, as in the table above.
 
-Drilling Method Codes are used in Measurement Text Variables to document the drilling techniques employed in different segments of the borehole in `MEASUREMENTTEXT` IDs 31 to 40.
+## Drilling Methods
 
-`#MEASUREMENTTEXT = ID, CODE, boormethode`
+A borehole can be drilled in up to 10 segments, each with its own method and casing diameter. For segment `k`, from 1 to 10:
 
-<iframe width="100%" height="350" style="height: 350px;" frameborder="0" src="https://observablehq.com/embed/d092e8b87c9a9d78@457?cells=drillingMethodCodesTable"></iframe>
+| Property                      | Keyword and ID               | Segment 1 | Segment 2 |
+| ----------------------------- | ---------------------------- | --------- | --------- |
+| Depth of the bottom, in m     | `#MEASUREMENTVAR` 29 + 2k    | 31        | 33        |
+| Diameter of the casing, in mm | `#MEASUREMENTVAR` 30 + 2k    | 32        | 34        |
+| Drilling method               | `#MEASUREMENTTEXT` 30 + k    | 31        | 32        |
+
+```
+#MEASUREMENTVAR = 31, 6.45, m, diepte onderkant boortraject
+#MEASUREMENTVAR = 32, 300, mm, boorbuisdiameter
+#MEASUREMENTTEXT = 31, AVH, boormethode
+```
+
+<SpecTable
+  caption="Drilling method codes"
+  columns={[
+    { key: "code", label: "Code", mono: true },
+    { key: "text", label: "Method" },
+  ]}
+  rows={spec.bore.drillingMethods}
+/>
 
 ## Specimens Documentation
 
-The specimen system handles documentation for up to 200 soil samples collected during drilling. It splits sample data between `#SPECIMENVAR` (numerical properties like depths and diameters) and `#SPECIMENTEXT` (codes, dates, and equipment details).
+Up to 200 samples can be described. Their number is in `#SPECIMENVAR` 1.
+Numbers such as depths and diameters are in `#SPECIMENVAR`, and codes, dates and equipment in `#SPECIMENTEXT`.
 
-### Specimen Text Variables
+Each sample has 7 IDs of its own. For sample `k`, starting at 1:
 
-`#SPECIMENTEXT = ID, value, description`
+| ID      | `#SPECIMENVAR`                    | `#SPECIMENTEXT`                                          |
+| ------- | --------------------------------- | -------------------------------------------------------- |
+| 4 + 7k  | Depth of the top, in m            | Sample code                                              |
+| 5 + 7k  | Depth of the bottom, in m         | Date                                                     |
+| 6 + 7k  | Diameter of the sample, in mm     | Time                                                     |
+| 7 + 7k  | Diameter of the sampler, in mm    | `G` disturbed (geroerd) or `O` undisturbed (ongeroerd)   |
+| 8 + 7k  |                                   | Sampler, see below                                       |
+| 9 + 7k  |                                   | `DIK` thick-walled or `DUN` thin-walled                  |
+| 10 + 7k |                                   | `D` pushed (drukken) or `H` hammered (hameren)           |
 
-Specimen texts 1 to 5 are reserved to be able to add comments to the sample.
+So the first sample has IDs 11 to 17, and the second 18 to 24:
 
-For example, `#SPECIMENTEXT = 1, folie ontbreekt, opmerking monstername1`
+```
+#SPECIMENVAR = 1, 2, -, aantal monsters
+#SPECIMENVAR = 11, 0.81, m, bovenkant eerste monster
+#SPECIMENVAR = 12, 0.98, m, onderkant eerste monster
+#SPECIMENTEXT = 11, K9, monstercode eerste monster
+#SPECIMENVAR = 18, 1.25, m, bovenkant tweede monster
+```
 
-<iframe width="100%" height="350" style="height: 350px;" frameborder="0"
-  src="https://observablehq.com/embed/d092e8b87c9a9d78@457?cells=specimenTextPropertiesTable"></iframe>
+| Code  | Sampler                                                         |
+| ----- | --------------------------------------------------------------- |
+| `AMS` | Ackermann apparatus (Ackermann-apparaat)                        |
+| `BMS` | Begemann continuous sampler (Begemann-continu-monstersteekapparaat) |
+| `DMS` | Push sampler (druksteekapparaat)                                |
+| `ZMS` | Piston sampler (zuiger-monstersteekapparaat)                    |
+| `OMS` | Open tube sampler (open monstersteekapparaat)                   |
+| `SMS` | SPT sampler (monstersteekapparaat SPT)                          |
 
-### Specimen Numerical Variables
-
-`#SPECIMENVAR = ID, value, unit, description` where
-
-- ID = Index number (calculated using formulas)
-- value = Numerical measurement
-- unit = Measurement unit (m, mm, -)
-- description = Descriptive text in Dutch
-
-<iframe width="100%" height="214" style="height: 214px;" frameborder="0"
-  src="https://observablehq.com/embed/d092e8b87c9a9d78@457?cells=specimenNumericalPropertiesTable"></iframe>
+`#SPECIMENTEXT` 1 to 5 are for remarks about the sampling, for example `#SPECIMENTEXT = 1, folie ontbreekt, opmerking monstername1`.
 
 ## Horizontal Reference System
 
@@ -375,7 +477,20 @@ The format is `#XYID = code, X, Y, deltaX, deltaY`, where `code` identifies the 
 
 For example, `#XYID = 31000, 79578.38, 424838.97, 0.02, 0.02` places the test at Dutch RD coordinates (79578.38, 424838.97) with ±2cm accuracy.
 
-This keyword enables places the test in real-world coordinates, which enables integration with GIS systems. This in turn enables integration of geotechnical data alongside structural or building models in spatial context.
+This places the test in real-world coordinates, so the data can be used in GIS systems and alongside structural or building models.
+
+<SpecTable
+  caption="Coordinate systems"
+  columns={[
+    { key: "code", label: "Code", mono: true },
+    { key: "name", label: "System" },
+    { key: "country", label: "Country" },
+    { key: "epsg", label: "EPSG", mono: true },
+  ]}
+  rows={spec.coordinateSystems}
+/>
+
+The spec calls 31001 "UTM-3N" and 31002 "UTM-9N". The 3 and 9 are the central meridians (3°E and 9°E), not the zones: these are UTM zones 31N and 32N in the ED50 datum, not in WGS 84.
 
 ### Local Coordinate Systems
 
@@ -387,7 +502,7 @@ For example:
 #MEASUREMENTTEXT = 7, Local site grid, origin at main building corner
 ```
 
-## Vertical Coordinate Systems
+## Vertical Reference System
 
 The `#ZID` keyword defines the vertical reference system and surface elevation.
 It takes the format `#ZID = code, elevation, accuracy`.
@@ -396,17 +511,43 @@ It takes the format `#ZID = code, elevation, accuracy`.
 - Elevation gives the surface level in meters relative to that datum
 - Accuracy specifies measurement precision.
 
-For example, `#ZID = 31000, -2.45, 0.01` indicates the ground surface is 2.45 meters below NAP with 1cm accuracy. This keyword is mandatory because all layer depths in the data block are measured downward from this reference surface.
+For example, `#ZID = 31000, -2.45, 0.01` indicates the ground surface is 2.45 meters below NAP with 1cm accuracy. This keyword is mandatory because all layer depths in the data block are measured downward from this level. `#MEASUREMENTTEXT` 9 says what it is, usually ground level (maaiveld).
 
-<iframe width="100%" height="236" style="height: 236px;" frameborder="0" src="https://observablehq.com/embed/d092e8b87c9a9d78@459?cells=verticalCoordinateSystemTable"></iframe>
+Code `00000` is a local reference level, described in `#MEASUREMENTTEXT` 8.
+
+<SpecTable
+  caption="Height systems"
+  columns={[
+    { key: "code", label: "Code", mono: true },
+    { key: "abbreviation", label: "Datum" },
+    { key: "name", label: "System" },
+    { key: "country", label: "Country" },
+  ]}
+  rows={spec.heightSystems}
+/>
 
 ## Column Quantities
 
-Column Quantities are the standardized physical measurements that can appear in GEF-Bore data columns (#COLUMNINFO). Each has a unique ID number (1-4) that defines what the column contains.
+Column quantities say what is in the numerical columns of the data block. Each has a number, which is the last value of `#COLUMNINFO`.
 
-For example `#COLUMNINFO = 3, m, depth, 1` tells parsers: "Column 3 contains quantity 1 diepte onderkant laag in m".
+For example, `#COLUMNINFO = 3, mm, zandmediaan, 8` says that column 3 is quantity 8, the sand median.
 
-The quantity system ensures a column labeled "1" always means "diepte onderkant laag", regardless of which software created the file.
+| ID  | Description                     | Dutch                       | Unit |            |
+| --- | ------------------------------- | --------------------------- | ---- | ---------- |
+| 1   | Depth of the top of the layer   | Diepte bovenkant            | m    | Compulsory |
+| 2   | Depth of the bottom             | Diepte onderkant            | m    | Compulsory |
+| 3   | Clay content                    | Lutum percentage            | %    |            |
+| 4   | Silt content                    | Silt percentage             | %    |            |
+| 5   | Sand content                    | Zand percentage             | %    |            |
+| 6   | Gravel content                  | Grind percentage            | %    |            |
+| 7   | Organic matter content          | Organische stof percentage  | %    |            |
+| 8   | Sand median                     | Zandmediaan                 | mm   |            |
+| 9   | Gravel median                   | Grindmediaan                | mm   |            |
 
-<iframe width="100%" height="191" style="height: 191px;"  frameborder="0"
-  src="https://observablehq.com/embed/d092e8b87c9a9d78@458?cells=columnQuantitiesTable"></iframe>
+Files can add columns with numbers of their own. The spec gives a petrol smell rating as an example: `#COLUMNINFO = 3, -, Benzinegetal, 1000`.
+
+The sand median should be in mm, but some files give it in µm. A value such as 210 can't be mm.
+
+## Sources
+
+- [GEF-BORE-Report 1.0.0](https://publicwiki.deltares.nl/download/attachments/102204318/GEF-Bore.pdf) (Dutch)

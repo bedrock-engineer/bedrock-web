@@ -1,0 +1,363 @@
+---
+/**
+ * A table of codes from a file format spec. The rows are plain HTML, so the
+ * page works without JavaScript and the site search finds them. The script adds
+ * a filter (from 10 rows) and sorting by clicking a column header.
+ */
+interface Code {
+  code: string;
+  text: string;
+}
+
+interface Column {
+  /** Property of the rows to show */
+  key: string;
+  label: string;
+  /** For codes and numbers that are typed literally in a file */
+  mono?: boolean;
+}
+
+interface Props {
+  /** Says what the table holds, also to screen readers */
+  caption: string;
+  columns: Column[];
+  /** `codes` of a row are the values it can have: they fold out under `codesIn` */
+  rows: Record<string, string | number | Code[] | undefined>[];
+  /** Key of the column that shows the codes */
+  codesIn?: string;
+}
+
+const { caption, columns, rows, codesIn = "description" } = Astro.props;
+const hasFilter = rows.length >= 10;
+---
+
+<spec-table class="spec-table not-content">
+  <div class="toolbar">
+    <p class="caption">{caption}</p>
+    {
+      hasFilter && (
+        <div class="filter" hidden>
+          <output class="count" />
+          <input
+            type="search"
+            placeholder="Filter"
+            aria-label={`Filter ${caption}`}
+          />
+        </div>
+      )
+    }
+  </div>
+  <div class="scroller" tabindex="0" role="region" aria-label={caption}>
+    <table>
+      <thead>
+        <tr>
+          {
+            columns.map(({ label }) => (
+              <th scope="col">
+                <button type="button" disabled>
+                  {label}
+                </button>
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr>
+              {columns.map(({ key, mono }) => {
+                const value = row[key];
+                const { codes } = row;
+                return (
+                  <td
+                    data-mono={mono}
+                    data-value={Array.isArray(value) ? "" : value}
+                  >
+                    {Array.isArray(value) ? "" : value}
+                    {key === codesIn && Array.isArray(codes) && (
+                      <details>
+                        <summary>{codes.length} codes</summary>
+                        <dl>
+                          {codes.map(({ code, text }) => (
+                            <div>
+                              <dt>{code}</dt>
+                              <dd>{text}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </details>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</spec-table>
+
+<script>
+  class SpecTable extends HTMLElement {
+    connectedCallback() {
+      this.#addSorting();
+      this.#addFilter();
+    }
+
+    #addSorting() {
+      const body = this.querySelector("tbody");
+      const headers = [...this.querySelectorAll("th")];
+      if (!body) {
+        return;
+      }
+
+      for (const [index, header] of headers.entries()) {
+        const button = header.querySelector("button");
+        if (!button) {
+          continue;
+        }
+        button.disabled = false;
+        button.addEventListener("click", () => {
+          const isAscending = header.ariaSort !== "ascending";
+          for (const other of headers) {
+            other.ariaSort = null;
+          }
+          header.ariaSort = isAscending ? "ascending" : "descending";
+
+          const valueOf = (row: HTMLTableRowElement) =>
+            row.cells[index]?.dataset.value ?? "";
+          const sorted = [...body.rows].sort((a, b) => {
+            const order = valueOf(a).localeCompare(valueOf(b), "en", {
+              numeric: true,
+            });
+            return isAscending ? order : -order;
+          });
+          body.append(...sorted);
+        });
+      }
+    }
+
+    #addFilter() {
+      const filter = this.querySelector<HTMLElement>(".filter");
+      const input = this.querySelector("input");
+      const count = this.querySelector("output");
+      const scroller = this.querySelector(".scroller");
+      if (!filter || !input || !count || !scroller) {
+        return;
+      }
+
+      const rows = [
+        ...this.querySelectorAll<HTMLTableRowElement>("tbody tr"),
+      ].map((element) => ({
+        element,
+        text: element.textContent.toLowerCase(),
+        codes: element.querySelector("details"),
+      }));
+
+      const update = () => {
+        const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+        let shown = 0;
+        for (const { element, text, codes } of rows) {
+          const isMatch = words.every((word) => text.includes(word));
+          element.hidden = !isMatch;
+          shown += isMatch ? 1 : 0;
+
+          // Fold the codes out when the match is in there
+          if (codes) {
+            const inCodes = codes
+              .querySelector("dl")
+              ?.textContent.toLowerCase();
+            codes.open =
+              isMatch && words.some((word) => inCodes?.includes(word) ?? false);
+          }
+        }
+        scroller.scrollTop = 0;
+        count.value =
+          words.length > 0
+            ? `${shown} of ${rows.length}`
+            : `${rows.length} rows`;
+      };
+
+      input.addEventListener("input", update);
+      count.value = `${rows.length} rows`;
+      filter.hidden = false;
+    }
+  }
+
+  customElements.define("spec-table", SpecTable);
+</script>
+
+<style>
+  .spec-table {
+    display: block;
+    margin-block: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    overflow: clip;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-s);
+    padding: var(--space-2xs) var(--space-xs);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .caption {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .filter {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .count {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  input {
+    inline-size: 12rem;
+    max-inline-size: 100%;
+    padding: var(--space-3xs) var(--space-2xs);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--border-radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    /* iOS zooms the page in on inputs below 16px */
+    font-size: var(--text-base);
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+    }
+  }
+
+  .scroller {
+    max-block-size: 28rem;
+    overflow: auto;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: -2px;
+    }
+  }
+
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    padding: 0;
+    background: var(--color-surface-raised);
+    box-shadow: inset 0 -1px var(--color-border);
+    text-align: start;
+  }
+
+  button {
+    inline-size: 100%;
+    padding: var(--space-3xs) var(--space-xs);
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &::after {
+      content: " ↑";
+      visibility: hidden;
+    }
+
+    [aria-sort] > &::after {
+      visibility: visible;
+    }
+
+    [aria-sort="descending"] > &::after {
+      content: " ↓";
+    }
+
+    &:active {
+      background: var(--gray-5);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: -2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:enabled {
+        background: var(--gray-4);
+      }
+    }
+  }
+
+  td {
+    padding: var(--space-3xs) var(--space-xs);
+    vertical-align: top;
+
+    tr:not(:last-child) > & {
+      border-block-end: 1px solid var(--color-border-subtle);
+    }
+
+    &[data-mono] {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+  }
+
+  summary {
+    inline-size: fit-content;
+    color: var(--color-primary-text);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+    }
+  }
+
+  dl {
+    margin: 0;
+    padding-block: var(--space-3xs);
+
+    & > div {
+      display: flex;
+      gap: var(--space-2xs);
+    }
+  }
+
+  dt {
+    min-inline-size: 3.5rem;
+    font-family: var(--font-mono);
+  }
+
+  dd {
+    margin: 0;
+  }
+</style>
