@@ -1,0 +1,3379 @@
+{
+  "coordinateSystems": [
+    {
+      "code": "00000",
+      "name": "Local coordinate system (self-defined)"
+    },
+    {
+      "code": "00001",
+      "name": "Geographic coordinate system (WGS 84)",
+      "country": "International",
+      "epsg": "EPSG:4326"
+    },
+    {
+      "code": "01000",
+      "name": "State Plane Coordinate System",
+      "country": "USA"
+    },
+    {
+      "code": "31000",
+      "name": "Dutch National Grid",
+      "country": "Netherlands",
+      "epsg": "EPSG:28992"
+    },
+    {
+      "code": "31001",
+      "name": "ED50 / UTM zone 31N",
+      "country": "International",
+      "epsg": "EPSG:23031"
+    },
+    {
+      "code": "31002",
+      "name": "ED50 / UTM zone 32N",
+      "country": "International",
+      "epsg": "EPSG:23032"
+    },
+    {
+      "code": "32000",
+      "name": "Belgian Lambert 72",
+      "country": "Belgium",
+      "epsg": "EPSG:31370"
+    },
+    {
+      "code": "49000",
+      "name": "German Gauss-Krüger zone 3",
+      "country": "Germany",
+      "epsg": "EPSG:31467"
+    }
+  ],
+  "heightSystems": [
+    {
+      "code": "00000",
+      "name": "Local reference system (self-defined)"
+    },
+    {
+      "code": "00001",
+      "abbreviation": "LLWS",
+      "name": "Low Low Water Spring",
+      "country": "International"
+    },
+    {
+      "code": "31000",
+      "abbreviation": "NAP",
+      "name": "Amsterdam Ordnance Datum",
+      "country": "Netherlands"
+    },
+    {
+      "code": "32000",
+      "abbreviation": "TAW",
+      "name": "Ostend Height",
+      "country": "Belgium"
+    },
+    {
+      "code": "32001",
+      "abbreviation": "TAW",
+      "name": "Second General Levelling",
+      "country": "Belgium"
+    },
+    {
+      "code": "49000",
+      "abbreviation": "NN",
+      "name": "Normal Null (German standard height)",
+      "country": "Germany"
+    }
+  ],
+  "cpt": {
+    "quantities": [
+      {
+        "id": 1,
+        "description": "Penetration length",
+        "dutch": "Sondeerlengte",
+        "unit": "m"
+      },
+      {
+        "id": 2,
+        "description": "Measured cone resistance",
+        "dutch": "Gemeten conusweerstand",
+        "unit": "MPa"
+      },
+      {
+        "id": 3,
+        "description": "Friction resistance",
+        "dutch": "Wrijvingsweerstand",
+        "unit": "MPa"
+      },
+      {
+        "id": 4,
+        "description": "Friction number",
+        "dutch": "Wrijvingsgetal",
+        "unit": "%"
+      },
+      {
+        "id": 5,
+        "description": "Pore pressure u1",
+        "dutch": "Waterspanning u1",
+        "unit": "MPa"
+      },
+      {
+        "id": 6,
+        "description": "Pore pressure u2",
+        "dutch": "Waterspanning u2",
+        "unit": "MPa"
+      },
+      {
+        "id": 7,
+        "description": "Pore pressure u3",
+        "dutch": "Waterspanning u3",
+        "unit": "MPa"
+      },
+      {
+        "id": 8,
+        "description": "Inclination (resultant)",
+        "dutch": "Helling (resultante)",
+        "unit": "degrees"
+      },
+      {
+        "id": 9,
+        "description": "Inclination N-S",
+        "dutch": "Helling N-Z",
+        "unit": "degrees"
+      },
+      {
+        "id": 10,
+        "description": "Inclination E-W",
+        "dutch": "Helling O-W",
+        "unit": "degrees"
+      },
+      {
+        "id": 11,
+        "description": "Corrected depth",
+        "dutch": "Gecorrigeerde diepte",
+        "unit": "m"
+      },
+      {
+        "id": 12,
+        "description": "Time",
+        "dutch": "Tijd",
+        "unit": "s"
+      },
+      {
+        "id": 13,
+        "description": "Corrected cone resistance",
+        "dutch": "Gecorrigeerde conusweerstand",
+        "unit": "MPa"
+      },
+      {
+        "id": 14,
+        "description": "Net cone resistance",
+        "dutch": "Netto conusweerstand",
+        "unit": "MPa"
+      },
+      {
+        "id": 15,
+        "description": "Pore ratio",
+        "dutch": "Poriënratio",
+        "unit": "-"
+      },
+      {
+        "id": 16,
+        "description": "Cone resistance number",
+        "dutch": "Conusweerstandsgetal",
+        "unit": "-"
+      },
+      {
+        "id": 17,
+        "description": "Weight per unit volume",
+        "dutch": "Volumegewicht",
+        "unit": "kN/m³"
+      },
+      {
+        "id": 18,
+        "description": "In-situ initial pore pressure",
+        "dutch": "In-situ initiële waterspanning",
+        "unit": "MPa"
+      },
+      {
+        "id": 19,
+        "description": "Total vertical soil pressure",
+        "dutch": "Totale verticale grondspanning",
+        "unit": "MPa"
+      },
+      {
+        "id": 20,
+        "description": "Effective vertical soil pressure",
+        "dutch": "Effectieve verticale grondspanning",
+        "unit": "MPa"
+      },
+      {
+        "id": 21,
+        "description": "Inclination in X direction",
+        "dutch": "Helling in X-richting",
+        "unit": "degrees"
+      },
+      {
+        "id": 22,
+        "description": "Inclination in Y direction",
+        "dutch": "Helling in Y-richting",
+        "unit": "degrees"
+      },
+      {
+        "id": 23,
+        "description": "Electric conductivity",
+        "dutch": "Elektrische geleidbaarheid",
+        "unit": "S/m"
+      },
+      {
+        "id": 31,
+        "description": "Magnetic field strength Bx",
+        "dutch": "Magnetische veldsterkte Bx",
+        "unit": "nT"
+      },
+      {
+        "id": 32,
+        "description": "Magnetic field strength By",
+        "dutch": "Magnetische veldsterkte By",
+        "unit": "nT"
+      },
+      {
+        "id": 33,
+        "description": "Magnetic field strength Bz",
+        "dutch": "Magnetische veldsterkte Bz",
+        "unit": "nT"
+      },
+      {
+        "id": 34,
+        "description": "Total magnetic field strength",
+        "dutch": "Totale magnetische veldsterkte",
+        "unit": "nT"
+      },
+      {
+        "id": 35,
+        "description": "Magnetic inclination",
+        "dutch": "Magnetische inclinatie",
+        "unit": "degrees"
+      },
+      {
+        "id": 36,
+        "description": "Magnetic declination",
+        "dutch": "Magnetische declinatie",
+        "unit": "degrees"
+      },
+      {
+        "id": 39,
+        "description": "Temperature",
+        "dutch": "Temperatuur",
+        "unit": "°C"
+      }
+    ],
+    "variables": [
+      {
+        "id": 1,
+        "description": "Nominal surface area of cone tip",
+        "dutch": "Nominaal oppervlak van conuspunt",
+        "unit": "mm²"
+      },
+      {
+        "id": 2,
+        "description": "Nominal surface area of friction sleeve",
+        "dutch": "Nominaal oppervlak van wrijvingsmantel",
+        "unit": "mm²"
+      },
+      {
+        "id": 3,
+        "description": "Net surface area quotient of cone tip",
+        "dutch": "Netto oppervlaktequotiënt van conuspunt",
+        "unit": "-"
+      },
+      {
+        "id": 4,
+        "description": "Net surface area quotient of friction sleeve",
+        "dutch": "Netto oppervlaktequotiënt van wrijvingsmantel",
+        "unit": "-"
+      },
+      {
+        "id": 5,
+        "description": "Distance of cone to centre of friction sleeve",
+        "dutch": "Afstand van conus tot midden wrijvingsmantel",
+        "unit": "mm"
+      },
+      {
+        "id": 6,
+        "description": "Friction present",
+        "dutch": "Wrijving aanwezig",
+        "unit": "-",
+        "codes": [
+          {
+            "code": "0",
+            "text": "no"
+          },
+          {
+            "code": "1",
+            "text": "yes"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "description": "PPT u1 present",
+        "dutch": "PPT u1 aanwezig",
+        "unit": "-",
+        "codes": [
+          {
+            "code": "0",
+            "text": "no"
+          },
+          {
+            "code": "1",
+            "text": "yes"
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "description": "PPT u2 present",
+        "dutch": "PPT u2 aanwezig",
+        "unit": "-",
+        "codes": [
+          {
+            "code": "0",
+            "text": "no"
+          },
+          {
+            "code": "1",
+            "text": "yes"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "description": "PPT u3 present",
+        "dutch": "PPT u3 aanwezig",
+        "unit": "-",
+        "codes": [
+          {
+            "code": "0",
+            "text": "no"
+          },
+          {
+            "code": "1",
+            "text": "yes"
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "description": "Inclination measurement present",
+        "dutch": "Hellingsmeting aanwezig",
+        "unit": "-",
+        "codes": [
+          {
+            "code": "0",
+            "text": "no"
+          },
+          {
+            "code": "1",
+            "text": "yes"
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "description": "Use of back-flow compensator",
+        "dutch": "Gebruik van terugstroomcompensator",
+        "unit": "-",
+        "codes": [
+          {
+            "code": "0",
+            "text": "no"
+          },
+          {
+            "code": "1",
+            "text": "yes"
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "description": "Type of cone penetration test",
+        "dutch": "Type conuspenetratietest",
+        "unit": "-",
+        "codes": [
+          {
+            "code": "0",
+            "text": "electronic penetration test"
+          },
+          {
+            "code": "1",
+            "text": "mechanical discontinue"
+          },
+          {
+            "code": "2",
+            "text": "mechanical continue"
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "description": "Pre-excavated depth",
+        "dutch": "Voorontgraven diepte",
+        "unit": "m"
+      },
+      {
+        "id": 14,
+        "description": "Groundwater level (with respect to datum of height system in ZID)",
+        "dutch": "Grondwaterstand (t.o.v. datum van hoogtestelsel in ZID)",
+        "unit": "m"
+      },
+      {
+        "id": 15,
+        "description": "Water depth (for offshore activities)",
+        "dutch": "Waterdiepte (voor offshore activiteiten)",
+        "unit": "m"
+      },
+      {
+        "id": 16,
+        "description": "End depth of penetration test",
+        "dutch": "Einddiepte van penetratietest",
+        "unit": "m"
+      },
+      {
+        "id": 17,
+        "description": "Stop criteria",
+        "dutch": "Stopcriteria",
+        "unit": "-",
+        "codes": [
+          {
+            "code": "0",
+            "text": "end depth reached"
+          },
+          {
+            "code": "1",
+            "text": "max. penetration force"
+          },
+          {
+            "code": "2",
+            "text": "cone value"
+          },
+          {
+            "code": "3",
+            "text": "max. friction value"
+          },
+          {
+            "code": "4",
+            "text": "max. PPT value"
+          },
+          {
+            "code": "5",
+            "text": "max. inclination value"
+          },
+          {
+            "code": "6",
+            "text": "obstacle"
+          },
+          {
+            "code": "7",
+            "text": "danger of buckling"
+          }
+        ]
+      },
+      {
+        "id": 20,
+        "description": "Zero measurement of cone before penetration test",
+        "dutch": "Nulmeting van conus vóór penetratietest",
+        "unit": "MPa"
+      },
+      {
+        "id": 21,
+        "description": "Zero measurement of cone after penetration test",
+        "dutch": "Nulmeting van conus na penetratietest",
+        "unit": "MPa"
+      },
+      {
+        "id": 22,
+        "description": "Zero measurement friction before penetration test",
+        "dutch": "Nulmeting wrijving vóór penetratietest",
+        "unit": "MPa"
+      },
+      {
+        "id": 23,
+        "description": "Zero measurement friction after penetration test",
+        "dutch": "Nulmeting wrijving na penetratietest",
+        "unit": "MPa"
+      },
+      {
+        "id": 24,
+        "description": "Zero measurement PPT u1 before penetration test",
+        "dutch": "Nulmeting PPT u1 vóór penetratietest",
+        "unit": "MPa"
+      },
+      {
+        "id": 25,
+        "description": "Zero measurement PPT u1 after penetration test",
+        "dutch": "Nulmeting PPT u1 na penetratietest",
+        "unit": "MPa"
+      },
+      {
+        "id": 26,
+        "description": "Zero measurement PPT u2 before penetration test",
+        "dutch": "Nulmeting PPT u2 vóór penetratietest",
+        "unit": "MPa"
+      },
+      {
+        "id": 27,
+        "description": "Zero measurement PPT u2 after penetration test",
+        "dutch": "Nulmeting PPT u2 na penetratietest",
+        "unit": "MPa"
+      },
+      {
+        "id": 28,
+        "description": "Zero measurement PPT u3 before penetration test",
+        "dutch": "Nulmeting PPT u3 vóór penetratietest",
+        "unit": "MPa"
+      },
+      {
+        "id": 29,
+        "description": "Zero measurement PPT u3 after penetration test",
+        "dutch": "Nulmeting PPT u3 na penetratietest",
+        "unit": "MPa"
+      },
+      {
+        "id": 30,
+        "description": "Zero measurement inclination before penetration test",
+        "dutch": "Nulmeting helling vóór penetratietest",
+        "unit": "degrees"
+      },
+      {
+        "id": 31,
+        "description": "Zero measurement inclination after penetration test",
+        "dutch": "Nulmeting helling na penetratietest",
+        "unit": "degrees"
+      },
+      {
+        "id": 32,
+        "description": "Zero measurement inclination NS before penetration test",
+        "dutch": "Nulmeting helling NZ vóór penetratietest",
+        "unit": "degrees"
+      },
+      {
+        "id": 33,
+        "description": "Zero measurement inclination NS after penetration test",
+        "dutch": "Nulmeting helling NZ na penetratietest",
+        "unit": "degrees"
+      },
+      {
+        "id": 34,
+        "description": "Zero measurement inclination EW before penetration test",
+        "dutch": "Nulmeting helling OW vóór penetratietest",
+        "unit": "degrees"
+      },
+      {
+        "id": 35,
+        "description": "Zero measurement inclination EW after penetration test",
+        "dutch": "Nulmeting helling OW na penetratietest",
+        "unit": "degrees"
+      },
+      {
+        "id": 41,
+        "description": "Mileage",
+        "dutch": "Kilometrering",
+        "unit": "km"
+      },
+      {
+        "id": 42,
+        "description": "Orientation between X axis inclination and North",
+        "dutch": "Oriëntatie tussen X-as helling en Noord",
+        "unit": "degrees"
+      }
+    ],
+    "texts": [
+      {
+        "id": 1,
+        "description": "Client",
+        "dutch": "Opdrachtgever"
+      },
+      {
+        "id": 2,
+        "description": "Name of the project",
+        "dutch": "Naam van het project"
+      },
+      {
+        "id": 3,
+        "description": "Name of the location",
+        "dutch": "Naam van de locatie"
+      },
+      {
+        "id": 4,
+        "description": "Cone type and serial number",
+        "dutch": "Conustype en serienummer"
+      },
+      {
+        "id": 5,
+        "description": "Mass and geometry of probe apparatus, including anchoring",
+        "dutch": "Massa en geometrie van sondeerinstallatie, inclusief verankering"
+      },
+      {
+        "id": 6,
+        "description": "Applied standard, including class",
+        "dutch": "Toegepaste norm, inclusief klasse"
+      },
+      {
+        "id": 7,
+        "description": "Own coordinate system",
+        "dutch": "Eigen coördinatenstelsel"
+      },
+      {
+        "id": 8,
+        "description": "Own reference level",
+        "dutch": "Eigen referentieniveau"
+      },
+      {
+        "id": 9,
+        "description": "Fixed horizontal level (usually: ground level or flow bed)",
+        "dutch": "Vast horizontaal niveau (meestal: maaiveld of stroombed)"
+      },
+      {
+        "id": 10,
+        "description": "Orientation direction biaxial inclination measurement (N-direction)",
+        "dutch": "Oriëntatierichting biaxiale hellingsmeting (N-richting)"
+      },
+      {
+        "id": 11,
+        "description": "Unusual circumstances",
+        "dutch": "Bijzondere omstandigheden"
+      },
+      {
+        "id": 20,
+        "description": "Correction method for zero drift",
+        "dutch": "Correctiemethode voor nuldrift"
+      },
+      {
+        "id": 21,
+        "description": "Method for processing interruptions",
+        "dutch": "Methode voor verwerking van onderbrekingen"
+      },
+      {
+        "id": 22,
+        "description": "Remarks",
+        "dutch": "Opmerkingen"
+      },
+      {
+        "id": 23,
+        "description": "Remarks",
+        "dutch": "Opmerkingen"
+      },
+      {
+        "id": 30,
+        "description": "Calculation formula or reference for column number",
+        "dutch": "Berekeningsformule of referentie voor kolomnummer"
+      },
+      {
+        "id": 31,
+        "description": "Calculation formula or reference for column number",
+        "dutch": "Berekeningsformule of referentie voor kolomnummer"
+      },
+      {
+        "id": 32,
+        "description": "Calculation formula or reference for column number",
+        "dutch": "Berekeningsformule of referentie voor kolomnummer"
+      },
+      {
+        "id": 33,
+        "description": "Calculation formula or reference for column number",
+        "dutch": "Berekeningsformule of referentie voor kolomnummer"
+      },
+      {
+        "id": 34,
+        "description": "Calculation formula or reference for column number",
+        "dutch": "Berekeningsformule of referentie voor kolomnummer"
+      },
+      {
+        "id": 35,
+        "description": "Calculation formula or reference for column number",
+        "dutch": "Berekeningsformule of referentie voor kolomnummer"
+      },
+      {
+        "id": 41,
+        "description": "Highway, railway or dike code",
+        "dutch": "Rijksweg-, spoorweg- of dijkcode"
+      },
+      {
+        "id": 42,
+        "description": "Method for determination of ZID (height)",
+        "dutch": "Methode voor bepaling van ZID (hoogte)",
+        "codes": [
+          {
+            "code": "MMET",
+            "text": "Measured, surveying"
+          },
+          {
+            "code": "MDGP",
+            "text": "Measured, differential GPS"
+          },
+          {
+            "code": "MGOV",
+            "text": "Measured, other methods"
+          },
+          {
+            "code": "MH10",
+            "text": "Estimated, contour map 1:10.000"
+          },
+          {
+            "code": "MT25",
+            "text": "Estimated, Topographic map 1:25.000"
+          },
+          {
+            "code": "MT50",
+            "text": "Estimated, Topographic map 1:50.000"
+          },
+          {
+            "code": "MAHN",
+            "text": "Estimated, Actueel Hoogtebestand Nederland"
+          },
+          {
+            "code": "MSOV",
+            "text": "Estimated, other methods"
+          },
+          {
+            "code": "MONB",
+            "text": "Estimated, unknown method"
+          },
+          {
+            "code": "MFIC",
+            "text": "Fictive value"
+          }
+        ]
+      },
+      {
+        "id": 43,
+        "description": "Method for determination of XYID (position)",
+        "dutch": "Methode voor bepaling van XYID (positie)",
+        "codes": [
+          {
+            "code": "LMET",
+            "text": "Measured, surveying"
+          },
+          {
+            "code": "LGPS",
+            "text": "Measured, GPS"
+          },
+          {
+            "code": "LDGM",
+            "text": "Measured, diff. GPS, > 5 m"
+          },
+          {
+            "code": "LDGN",
+            "text": "Measured, diff. GPS, between 1 and 5 m"
+          },
+          {
+            "code": "LDGZ",
+            "text": "Measured, diff. GPS, < 1m"
+          },
+          {
+            "code": "LGOV",
+            "text": "Measured, other methods"
+          },
+          {
+            "code": "LT10",
+            "text": "Estimated, Topographic map 1:10.000"
+          },
+          {
+            "code": "LT25",
+            "text": "Estimated, Topographic map 1:25.000"
+          },
+          {
+            "code": "LT50",
+            "text": "Estimated, Topographic map 1:50.000"
+          },
+          {
+            "code": "LD01",
+            "text": "Estimated, detailed map 1:100"
+          },
+          {
+            "code": "LD02",
+            "text": "Estimated, detailed map 1:200"
+          },
+          {
+            "code": "LD05",
+            "text": "Estimated, detailed map 1:500"
+          },
+          {
+            "code": "LD10",
+            "text": "Estimated, detailed map 1:1000"
+          },
+          {
+            "code": "LD25",
+            "text": "Estimated, detailed map 1:2500"
+          },
+          {
+            "code": "LSOV",
+            "text": "Estimated, other methods"
+          },
+          {
+            "code": "LONB",
+            "text": "Estimated, method unknown"
+          }
+        ]
+      },
+      {
+        "id": 44,
+        "description": "Orientation of X axis of inclination measurement",
+        "dutch": "Oriëntatie van X-as van hellingsmeting"
+      }
+    ],
+    "broVariables": [
+      {
+        "id": 101,
+        "description": "Penetration length",
+        "dutch": "Sondeertrajectlengte",
+        "unit": "m"
+      },
+      {
+        "id": 102,
+        "description": "Depth",
+        "dutch": "Diepte",
+        "unit": "m"
+      },
+      {
+        "id": 103,
+        "description": "Elapsed time",
+        "dutch": "Verlopen tijd",
+        "unit": "s"
+      },
+      {
+        "id": 104,
+        "description": "Cone resistance",
+        "dutch": "Conusweerstand",
+        "unit": "MPa"
+      },
+      {
+        "id": 105,
+        "description": "Corrected cone resistance",
+        "dutch": "Gecorrigeerde conusweerstand",
+        "unit": "MPa"
+      },
+      {
+        "id": 106,
+        "description": "Net cone resistance",
+        "dutch": "Netto conusweerstand",
+        "unit": "MPa"
+      },
+      {
+        "id": 107,
+        "description": "Magnetic field strength x",
+        "dutch": "Magnetische veldsterkte x",
+        "unit": "nT"
+      },
+      {
+        "id": 108,
+        "description": "Magnetic field strength y",
+        "dutch": "Magnetische veldsterkte y",
+        "unit": "nT"
+      },
+      {
+        "id": 109,
+        "description": "Magnetic field strength z",
+        "dutch": "Magnetische veldsterkte z",
+        "unit": "nT"
+      },
+      {
+        "id": 110,
+        "description": "Total magnetic field strength",
+        "dutch": "Totale magnetische veldsterkte",
+        "unit": "nT"
+      },
+      {
+        "id": 111,
+        "description": "Electrical conductivity",
+        "dutch": "Electrische geleidbaarheid",
+        "unit": "S/m"
+      },
+      {
+        "id": 112,
+        "description": "Inclination east-west",
+        "dutch": "Helling oost-west",
+        "unit": "degrees"
+      },
+      {
+        "id": 113,
+        "description": "Inclination north-south",
+        "dutch": "Helling noord-zuid",
+        "unit": "degrees"
+      },
+      {
+        "id": 114,
+        "description": "Inclination x",
+        "dutch": "Helling x",
+        "unit": "degrees"
+      },
+      {
+        "id": 115,
+        "description": "Inclination y",
+        "dutch": "Helling y",
+        "unit": "degrees"
+      },
+      {
+        "id": 116,
+        "description": "Resultant inclination",
+        "dutch": "Hellingresultante",
+        "unit": "degrees"
+      },
+      {
+        "id": 117,
+        "description": "Magnetic inclination",
+        "dutch": "Magnetische inclinatie",
+        "unit": "degrees"
+      },
+      {
+        "id": 118,
+        "description": "Magnetic declination",
+        "dutch": "Magnetische declinatie",
+        "unit": "degrees"
+      },
+      {
+        "id": 119,
+        "description": "Local friction",
+        "dutch": "Plaatselijke wrijving",
+        "unit": "MPa"
+      },
+      {
+        "id": 120,
+        "description": "Pore ratio",
+        "dutch": "Poriënratio",
+        "unit": "-"
+      },
+      {
+        "id": 121,
+        "description": "Temperature",
+        "dutch": "Temperatuur",
+        "unit": "°C"
+      },
+      {
+        "id": 122,
+        "description": "Pore pressure u1",
+        "dutch": "Waterspanning u1",
+        "unit": "MPa"
+      },
+      {
+        "id": 123,
+        "description": "Pore pressure u2",
+        "dutch": "Waterspanning u2",
+        "unit": "MPa"
+      },
+      {
+        "id": 124,
+        "description": "Friction ratio",
+        "dutch": "Wrijvingsgetal",
+        "unit": "%"
+      },
+      {
+        "id": 130,
+        "description": "Cone diameter before test",
+        "dutch": "Conusdiameter voor test",
+        "unit": "mm"
+      }
+    ],
+    "broTexts": [
+      {
+        "id": 101,
+        "description": "Data holder",
+        "dutch": "Bronhouder"
+      },
+      {
+        "id": 102,
+        "description": "Delivery framework",
+        "dutch": "Kader aanlevering"
+      },
+      {
+        "id": 103,
+        "description": "Investigation purpose",
+        "dutch": "Kader inwinning"
+      },
+      {
+        "id": 104,
+        "description": "Location surveyor",
+        "dutch": "Uitvoerder locatiebepaling"
+      },
+      {
+        "id": 105,
+        "description": "Location determination date",
+        "dutch": "Datum locatiebepaling"
+      },
+      {
+        "id": 106,
+        "description": "Elevation surveyor",
+        "dutch": "Uitvoerder verticale positiebepaling"
+      },
+      {
+        "id": 107,
+        "description": "Elevation determination date",
+        "dutch": "Datum verticale positiebepaling"
+      },
+      {
+        "id": 108,
+        "description": "Surface conditions",
+        "dutch": "Hoedanigheid oppervlakte"
+      },
+      {
+        "id": 109,
+        "description": "Dissipation test performed",
+        "dutch": "Dissipatietest uitgevoerd"
+      },
+      {
+        "id": 110,
+        "description": "Expert correction performed",
+        "dutch": "Expertcorrectie uitgevoerd"
+      },
+      {
+        "id": 111,
+        "description": "Additional investigation performed",
+        "dutch": "Aanvullend onderzoek uitgevoerd"
+      },
+      {
+        "id": 112,
+        "description": "Reporting date",
+        "dutch": "Rapportagedatum onderzoek"
+      },
+      {
+        "id": 113,
+        "description": "Last processing date",
+        "dutch": "Datum laatste bewerking"
+      },
+      {
+        "id": 114,
+        "description": "Investigation date",
+        "dutch": "Datum onderzoek"
+      },
+      {
+        "id": 115,
+        "description": "Quality regime",
+        "dutch": "Kwaliteitsregime"
+      },
+      {
+        "id": 116,
+        "description": "Registration timestamp",
+        "dutch": "Tijdstip registratie object"
+      },
+      {
+        "id": 117,
+        "description": "Registration status",
+        "dutch": "Registratiestatus"
+      },
+      {
+        "id": 118,
+        "description": "Registration completion timestamp",
+        "dutch": "Tijdstip voltooiing registratie"
+      },
+      {
+        "id": 119,
+        "description": "Corrected indicator",
+        "dutch": "Gecorrigeerd"
+      },
+      {
+        "id": 120,
+        "description": "Last correction timestamp",
+        "dutch": "Tijdstip laatste correctie"
+      },
+      {
+        "id": 121,
+        "description": "Under investigation",
+        "dutch": "In onderzoek"
+      },
+      {
+        "id": 122,
+        "description": "Under investigation since",
+        "dutch": "In onderzoek sinds"
+      },
+      {
+        "id": 123,
+        "description": "Removed from registration",
+        "dutch": "Uit registratie genomen"
+      },
+      {
+        "id": 124,
+        "description": "Removal timestamp",
+        "dutch": "Tijdstip uit registratie genomen"
+      },
+      {
+        "id": 125,
+        "description": "Re-registered",
+        "dutch": "Weer in registratie genomen"
+      },
+      {
+        "id": 126,
+        "description": "Re-registration timestamp",
+        "dutch": "Tijdstip weer in registratie genomen"
+      },
+      {
+        "id": 127,
+        "description": "Standardized location reference system",
+        "dutch": "Gestandaardiseerde locatie referentiestelsel"
+      },
+      {
+        "id": 128,
+        "description": "Coordinate transformation",
+        "dutch": "Coördinaattransformatie"
+      }
+    ],
+    "votbVariables": [
+      {
+        "id": 1100,
+        "description": "Pore diameter of filter material",
+        "dutch": "Poriëndiameter filtermateriaal waterspanningsfilter",
+        "unit": "µm"
+      },
+      {
+        "id": 1101,
+        "description": "Filter diameter behind cone tip",
+        "dutch": "Diameter filter achter conuspunt",
+        "unit": "mm"
+      },
+      {
+        "id": 1102,
+        "description": "Distance friction reducer to cone tip",
+        "dutch": "Afstand kleefbreker tot conuspunt",
+        "unit": "mm"
+      },
+      {
+        "id": 1103,
+        "description": "Cone temperature before test",
+        "dutch": "Temperatuur conus voor test",
+        "unit": "°C"
+      },
+      {
+        "id": 1104,
+        "description": "Ambient temperature before test",
+        "dutch": "Temperatuur omgeving voor test",
+        "unit": "°C"
+      }
+    ],
+    "votbTexts": [
+      {
+        "id": 1100,
+        "description": "Filter material type for pore pressure filter",
+        "dutch": "Type filtermateriaal voor waterspanningsfilter"
+      },
+      {
+        "id": 1101,
+        "description": "Use of friction reducer",
+        "dutch": "Gebruik kleefbreker"
+      },
+      {
+        "id": 1102,
+        "description": "Type of friction reducer",
+        "dutch": "Type kleefbreker"
+      },
+      {
+        "id": 1103,
+        "description": "Fluid type for wash boring",
+        "dutch": "Type vloeistof bij spoelsondering"
+      },
+      {
+        "id": 1104,
+        "description": "Inclinometer position",
+        "dutch": "Positie hellingmeter"
+      },
+      {
+        "id": 1105,
+        "description": "Dissipation test with closed pressure clamp",
+        "dutch": "Dissipatietest met gesloten drukklem"
+      },
+      {
+        "id": 1106,
+        "description": "Postal code for project location",
+        "dutch": "Postcode voor de projectlocatie"
+      },
+      {
+        "id": 1107,
+        "description": "Street name of project location",
+        "dutch": "Straatnaam van de projectlocatie"
+      },
+      {
+        "id": 1108,
+        "description": "City of project location",
+        "dutch": "Plaats van de projectlocatie"
+      },
+      {
+        "id": 1109,
+        "description": "Province of project location",
+        "dutch": "Provincie waarin de projectlocatie is gelegen"
+      },
+      {
+        "id": 1110,
+        "description": "Country of project",
+        "dutch": "Land waar het project in is gelegen"
+      }
+    ],
+    "belgianQuantities": [
+      {
+        "id": 128,
+        "description": "Totale weerstand",
+        "dutch": "Totale weerstand",
+        "unit": "MPa"
+      },
+      {
+        "id": 129,
+        "description": "Temperatuur",
+        "dutch": "Temperatuur",
+        "unit": "°C"
+      }
+    ],
+    "belgianVariables": [
+      {
+        "id": 130,
+        "description": "Indringing",
+        "unit": "-"
+      },
+      {
+        "id": 131,
+        "description": "Dichtvallen sondeergat op",
+        "unit": "m"
+      },
+      {
+        "id": 132,
+        "description": "Diepte plaatsen kleefvanger",
+        "unit": "m"
+      },
+      {
+        "id": 133,
+        "description": "Diepte plaatsen verlengbuis",
+        "unit": "m"
+      },
+      {
+        "id": 134,
+        "description": "Aantal buizen",
+        "unit": "-"
+      },
+      {
+        "id": 135,
+        "description": "Gemeten sondeerlengte",
+        "unit": "m"
+      },
+      {
+        "id": 138,
+        "description": "Totale drukkracht bij einde sondering",
+        "unit": "kN"
+      },
+      {
+        "id": 139,
+        "description": "Conuspenetrometer klasse (NBN EN ISO 22476-1:2023)",
+        "unit": "-"
+      },
+      {
+        "id": 140,
+        "description": "Max. toelaatbare meetonzekerheid qc",
+        "unit": "kPa"
+      },
+      {
+        "id": 141,
+        "description": "Omgevingstemperatuurstabiliteit qc",
+        "unit": "kPa/°C"
+      },
+      {
+        "id": 142,
+        "description": "Wisselende temperatuurstabiliteit qc",
+        "unit": "kPa/°C"
+      },
+      {
+        "id": 143,
+        "description": "Conusbelastingsinvloed qc",
+        "unit": "kPa/N"
+      },
+      {
+        "id": 144,
+        "description": "Max. toelaatbare meetonzekerheid fs",
+        "unit": "kPa"
+      },
+      {
+        "id": 145,
+        "description": "Omgevingstemperatuurstabiliteit fs",
+        "unit": "kPa/°C"
+      },
+      {
+        "id": 146,
+        "description": "Wisselende temperatuurstabiliteit fs",
+        "unit": "kPa/°C"
+      },
+      {
+        "id": 147,
+        "description": "Conusbelastingsinvloed fs",
+        "unit": "kPa/N"
+      },
+      {
+        "id": 148,
+        "description": "Max. toelaatbare meetonzekerheid u",
+        "unit": "kPa"
+      },
+      {
+        "id": 149,
+        "description": "Omgevingstemperatuurstabiliteit u",
+        "unit": "kPa/°C"
+      },
+      {
+        "id": 150,
+        "description": "Wisselende temperatuurstabiliteit u",
+        "unit": "kPa/°C"
+      },
+      {
+        "id": 151,
+        "description": "Conusbelastingsinvloed u",
+        "unit": "kPa/N"
+      },
+      {
+        "id": 155,
+        "description": "Nulpunt Qt voor de meting",
+        "unit": "MPa"
+      },
+      {
+        "id": 156,
+        "description": "Nulpunt Qt na de meting",
+        "unit": "MPa"
+      },
+      {
+        "id": 157,
+        "description": "Nulpunt T voor de meting",
+        "unit": "°C"
+      },
+      {
+        "id": 158,
+        "description": "Nulpunt T na de meting",
+        "unit": "°C"
+      },
+      {
+        "id": 200,
+        "description": "Voerbuis 1 tot",
+        "unit": "m"
+      },
+      {
+        "id": 201,
+        "description": "Voerbuis 1 op",
+        "unit": "m"
+      },
+      {
+        "id": 250,
+        "description": "Boring 0 van",
+        "unit": "m"
+      },
+      {
+        "id": 251,
+        "description": "Boring 0 tot",
+        "unit": "m"
+      },
+      {
+        "id": 300,
+        "description": "Optrekking 1",
+        "unit": "m"
+      },
+      {
+        "id": 350,
+        "description": "Stopzetting 1",
+        "unit": "m"
+      },
+      {
+        "id": 351,
+        "description": "Stopzetting 2",
+        "unit": "m"
+      },
+      {
+        "id": 352,
+        "description": "Stopzetting 3",
+        "unit": "m"
+      },
+      {
+        "id": 353,
+        "description": "Stopzetting 4",
+        "unit": "m"
+      },
+      {
+        "id": 354,
+        "description": "Stopzetting 5",
+        "unit": "m"
+      }
+    ],
+    "belgianTexts": [
+      {
+        "id": 100,
+        "description": "Testtype"
+      },
+      {
+        "id": 130,
+        "description": "Watermeting tijdstip"
+      },
+      {
+        "id": 131,
+        "description": "Grondsoort bij conus"
+      },
+      {
+        "id": 132,
+        "description": "Buisgewichtcorrectie"
+      },
+      {
+        "id": 133,
+        "description": "Stanggewichtcorrectie"
+      },
+      {
+        "id": 134,
+        "description": "Kalibratiedatum"
+      },
+      {
+        "id": 135,
+        "description": "Conus calibratie datum"
+      },
+      {
+        "id": 136,
+        "description": "Leverancier conus"
+      },
+      {
+        "id": 137,
+        "description": "Methode verzadiging voor U conus"
+      },
+      {
+        "id": 138,
+        "description": "Conustype"
+      },
+      {
+        "id": 139,
+        "description": "Opvullen van sondeergat"
+      },
+      {
+        "id": 140,
+        "description": "Afwijkingen van de norm"
+      },
+      {
+        "id": 141,
+        "description": "Reden vroegtijdig stoppen"
+      },
+      {
+        "id": 142,
+        "description": "Hernemen sondering"
+      },
+      {
+        "id": 143,
+        "description": "Speciale opstellingen"
+      },
+      {
+        "id": 144,
+        "description": "Waarneming tijdens uitvoering"
+      }
+    ]
+  },
+  "bore": {
+    "variables": [
+      {
+        "id": 13,
+        "description": "Voorgegraven diepte",
+        "unit": "m"
+      },
+      {
+        "id": 14,
+        "description": "GHG (gemiddeld hoogste grondwaterstand)",
+        "unit": "m"
+      },
+      {
+        "id": 15,
+        "description": "GLG (gemiddeld laagste grondwaterstand)",
+        "unit": "m"
+      },
+      {
+        "id": 16,
+        "description": "Einddiepte",
+        "unit": "m"
+      },
+      {
+        "id": 17,
+        "description": "Verbruik boor- en steunvloeistof",
+        "unit": "l"
+      },
+      {
+        "id": 18,
+        "description": "Grondwaterstand tijdens boren",
+        "unit": "m"
+      },
+      {
+        "id": 19,
+        "description": "Aantal peilbuizen",
+        "unit": "-"
+      }
+    ],
+    "texts": [
+      {
+        "id": 1,
+        "description": "Opdrachtgever"
+      },
+      {
+        "id": 2,
+        "description": "Doel onderzoek"
+      },
+      {
+        "id": 3,
+        "description": "Plaats uitvoering"
+      },
+      {
+        "id": 4,
+        "description": "Boring volgens NEN5119 uitgevoerd"
+      },
+      {
+        "id": 5,
+        "description": "Datum boorbeschrijving"
+      },
+      {
+        "id": 6,
+        "description": "Beschrijver lagen"
+      },
+      {
+        "id": 7,
+        "description": "Locaal coördinatensysteem"
+      },
+      {
+        "id": 8,
+        "description": "Locaal referentiesysteem"
+      },
+      {
+        "id": 9,
+        "description": "Vast horizontaal niveau"
+      },
+      {
+        "id": 11,
+        "description": "Methode maaiveldhoogtebepaling",
+        "codes": [
+          {
+            "code": "MMET",
+            "text": "Measured, surveying"
+          },
+          {
+            "code": "MDGP",
+            "text": "Measured, differential GPS"
+          },
+          {
+            "code": "MGOV",
+            "text": "Measured, other methods"
+          },
+          {
+            "code": "MH10",
+            "text": "Estimated, contour map 1:10.000"
+          },
+          {
+            "code": "MT25",
+            "text": "Estimated, Topographic map 1:25.000"
+          },
+          {
+            "code": "MT50",
+            "text": "Estimated, Topographic map 1:50.000"
+          },
+          {
+            "code": "MAHN",
+            "text": "Estimated, Actueel Hoogtebestand Nederland"
+          },
+          {
+            "code": "MSOV",
+            "text": "Estimated, other methods"
+          },
+          {
+            "code": "MONB",
+            "text": "Estimated, unknown method"
+          },
+          {
+            "code": "MFIC",
+            "text": "Fictive value"
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "description": "Methode plaatsbepaling",
+        "codes": [
+          {
+            "code": "LMET",
+            "text": "Measured, surveying"
+          },
+          {
+            "code": "LGPS",
+            "text": "Measured, GPS"
+          },
+          {
+            "code": "LDGM",
+            "text": "Measured, diff. GPS, > 5 m"
+          },
+          {
+            "code": "LDGN",
+            "text": "Measured, diff. GPS, between 1 and 5 m"
+          },
+          {
+            "code": "LDGZ",
+            "text": "Measured, diff. GPS, < 1m"
+          },
+          {
+            "code": "LGOV",
+            "text": "Measured, other methods"
+          },
+          {
+            "code": "LT10",
+            "text": "Estimated, Topographic map 1:10.000"
+          },
+          {
+            "code": "LT25",
+            "text": "Estimated, Topographic map 1:25.000"
+          },
+          {
+            "code": "LT50",
+            "text": "Estimated, Topographic map 1:50.000"
+          },
+          {
+            "code": "LD01",
+            "text": "Estimated, detailed map 1:100"
+          },
+          {
+            "code": "LD02",
+            "text": "Estimated, detailed map 1:200"
+          },
+          {
+            "code": "LD05",
+            "text": "Estimated, detailed map 1:500"
+          },
+          {
+            "code": "LD10",
+            "text": "Estimated, detailed map 1:1000"
+          },
+          {
+            "code": "LD25",
+            "text": "Estimated, detailed map 1:2500"
+          },
+          {
+            "code": "LSOV",
+            "text": "Estimated, other methods"
+          },
+          {
+            "code": "LONB",
+            "text": "Estimated, method unknown"
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "description": "Boorfirma"
+      },
+      {
+        "id": 14,
+        "description": "Vertrouwelijkheid boorbeschrijving",
+        "codes": [
+          {
+            "code": "Ja",
+            "text": "confidential"
+          },
+          {
+            "code": "Nee",
+            "text": "public"
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "description": "Einddatum geheimhouding"
+      },
+      {
+        "id": 16,
+        "description": "Datum boring"
+      },
+      {
+        "id": 17,
+        "description": "Vochtigheidstoestand beschreven grond",
+        "codes": [
+          {
+            "code": "droog",
+            "text": "dry soil"
+          },
+          {
+            "code": "nat",
+            "text": "field-moist soil"
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "description": "Aanwezigheid peilbuis",
+        "codes": [
+          {
+            "code": "Ja",
+            "text": "monitoring well present"
+          },
+          {
+            "code": "Nee",
+            "text": "monitoring well absent"
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "description": "Einddatum boring"
+      },
+      {
+        "id": 20,
+        "description": "Koppeling met sondering"
+      },
+      {
+        "id": 21,
+        "description": "Gebruik boor- en steunvloeistof"
+      },
+      {
+        "id": 22,
+        "description": "Omschrijving boor- en steunvloeistof"
+      },
+      {
+        "id": 23,
+        "description": "Boormeester"
+      }
+    ],
+    "drillingMethods": [
+      {
+        "code": "ACK",
+        "text": "Ackermann-steekboring"
+      },
+      {
+        "code": "AVE",
+        "text": "Avegaarboring"
+      },
+      {
+        "code": "AVH",
+        "text": "Holle avegaarboring"
+      },
+      {
+        "code": "AVS",
+        "text": "Avegaar-steekboring"
+      },
+      {
+        "code": "BES",
+        "text": "Begemann-steekboring"
+      },
+      {
+        "code": "BEI",
+        "text": "Beitel"
+      },
+      {
+        "code": "BSA",
+        "text": "Beeker-sampler"
+      },
+      {
+        "code": "BEV",
+        "text": "Bevriezen"
+      },
+      {
+        "code": "CFL",
+        "text": "Counter-flushboring"
+      },
+      {
+        "code": "DRC",
+        "text": "Dropcorer"
+      },
+      {
+        "code": "EDM",
+        "text": "Edelmanboring"
+      },
+      {
+        "code": "GD1",
+        "text": "Geodoff 1 boring"
+      },
+      {
+        "code": "GD2",
+        "text": "Geodoff 2 boring"
+      },
+      {
+        "code": "GD3",
+        "text": "Geodoff 3 boring"
+      },
+      {
+        "code": "GUT",
+        "text": "Guts"
+      },
+      {
+        "code": "GRA",
+        "text": "Graven"
+      },
+      {
+        "code": "HAH",
+        "text": "Hamon happer"
+      },
+      {
+        "code": "HAN",
+        "text": "Handboring"
+      },
+      {
+        "code": "HAP",
+        "text": "Hapmonster"
+      },
+      {
+        "code": "KER",
+        "text": "Kernboring"
+      },
+      {
+        "code": "LEP",
+        "text": "Lepelboring"
+      },
+      {
+        "code": "LUC",
+        "text": "Luchtliftboring"
+      },
+      {
+        "code": "LUH",
+        "text": "Luchthamer"
+      },
+      {
+        "code": "ONT",
+        "text": "Ontsluiting"
+      },
+      {
+        "code": "OSC",
+        "text": "Oscorer"
+      },
+      {
+        "code": "PIS",
+        "text": "Pistoncorer"
+      },
+      {
+        "code": "PUL",
+        "text": "Pulsboring"
+      },
+      {
+        "code": "PUH",
+        "text": "Handpuls"
+      },
+      {
+        "code": "PUK",
+        "text": "Pulsboring (lichte stelling)"
+      },
+      {
+        "code": "PUM",
+        "text": "Pulsboring (mechanisch)"
+      },
+      {
+        "code": "RAM",
+        "text": "Ramguts"
+      },
+      {
+        "code": "RFL",
+        "text": "Ro-flushboring"
+      },
+      {
+        "code": "RIV",
+        "text": "Riverside boring"
+      },
+      {
+        "code": "SFC",
+        "text": "Straight-flushboring met core sampling"
+      },
+      {
+        "code": "SFL",
+        "text": "Straight-flushboring"
+      },
+      {
+        "code": "SLB",
+        "text": "Slibsteker"
+      },
+      {
+        "code": "SPI",
+        "text": "Spiraalboring"
+      },
+      {
+        "code": "SPO",
+        "text": "Spoelboring"
+      },
+      {
+        "code": "SPS",
+        "text": "Spoelboring met steekmonsters"
+      },
+      {
+        "code": "SPU",
+        "text": "Spuitboring"
+      },
+      {
+        "code": "STE",
+        "text": "Steekboring"
+      },
+      {
+        "code": "TRF",
+        "text": "Trilflipboring"
+      },
+      {
+        "code": "TRI",
+        "text": "Trilboring"
+      },
+      {
+        "code": "VDS",
+        "text": "Van der Staay boring"
+      },
+      {
+        "code": "VVH",
+        "text": "Van Veen happer"
+      },
+      {
+        "code": "VIB",
+        "text": "Vibrocorer"
+      },
+      {
+        "code": "ZEN",
+        "text": "Zenkovitchboring"
+      },
+      {
+        "code": "ZUI",
+        "text": "Zuigboring"
+      }
+    ],
+    "soilCodes": [
+      {
+        "kind": "NEN 5104",
+        "code": "Gs",
+        "text": "Grind, siltig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Gz1",
+        "text": "Grind, zwak zandig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Gz2",
+        "text": "Grind, matig zandig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Gz3",
+        "text": "Grind, sterk zandig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Gz4",
+        "text": "Grind, uiterst zandig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Ks1",
+        "text": "Klei, zwak siltig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Ks2",
+        "text": "Klei, matig siltig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Ks3",
+        "text": "Klei, sterk siltig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Ks4",
+        "text": "Klei, uiterst siltig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Kz1",
+        "text": "Klei, zwak zandig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Kz2",
+        "text": "Klei, matig zandig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Kz3",
+        "text": "Klei, sterk zandig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Lz1",
+        "text": "Leem, zwak zandig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Lz3",
+        "text": "Leem, sterk zandig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Vm",
+        "text": "Veen, mineraalarm"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Vk1",
+        "text": "Veen, zwak kleiig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Vk3",
+        "text": "Veen, matig kleiig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Vz1",
+        "text": "Veen, zwak zandig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Vz3",
+        "text": "Veen, matig zandig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Zk",
+        "text": "Zand, kleiig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Zs1",
+        "text": "Zand, zwak siltig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Zs2",
+        "text": "Zand, matig siltig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Zs3",
+        "text": "Zand, sterk siltig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "Zs4",
+        "text": "Zand, uiterst siltig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "g1",
+        "text": "zwak grindig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "g2",
+        "text": "matig grindig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "g3",
+        "text": "sterk grindig"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "h1",
+        "text": "zwak humeus"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "h2",
+        "text": "matig humeus"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "h3",
+        "text": "sterk humeus"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "GM",
+        "text": "geen monster"
+      },
+      {
+        "kind": "NEN 5104",
+        "code": "NBE",
+        "text": "niet benoemd"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "G",
+        "text": "grind"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "K",
+        "text": "klei"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "L",
+        "text": "leem"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "V",
+        "text": "veen"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "Z",
+        "text": "zand"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "KX",
+        "text": "kleiig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "K1",
+        "text": "zwak kleiig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "K3",
+        "text": "sterk kleiig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "SX",
+        "text": "siltig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "S1",
+        "text": "zwak siltig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "S2",
+        "text": "matig siltig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "S3",
+        "text": "sterk siltig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "S4",
+        "text": "uiterst siltig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "ZX",
+        "text": "zandig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "Z1",
+        "text": "zwak zandig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "Z2",
+        "text": "matig zandig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "Z3",
+        "text": "sterk zandig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "Z4",
+        "text": "uiterst zandig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "GX",
+        "text": "grindig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "G1",
+        "text": "zwak grindig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "G2",
+        "text": "matig grindig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "G3",
+        "text": "sterk grindig"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "HX",
+        "text": "humeus"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "H1",
+        "text": "zwak humeus"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "H2",
+        "text": "matig humeus"
+      },
+      {
+        "kind": "Not standardised",
+        "code": "H3",
+        "text": "sterk humeus"
+      },
+      {
+        "kind": "Additional",
+        "code": "BLK",
+        "text": "blokken"
+      },
+      {
+        "kind": "Additional",
+        "code": "KEI",
+        "text": "keien"
+      },
+      {
+        "kind": "Additional",
+        "code": "STN",
+        "text": "stenen"
+      },
+      {
+        "kind": "Additional",
+        "code": "BRK",
+        "text": "bruinkool"
+      },
+      {
+        "kind": "Additional",
+        "code": "DET",
+        "text": "detritus"
+      },
+      {
+        "kind": "Additional",
+        "code": "DY",
+        "text": "dy"
+      },
+      {
+        "kind": "Additional",
+        "code": "GY",
+        "text": "gyttja"
+      },
+      {
+        "kind": "Additional",
+        "code": "HO",
+        "text": "hout"
+      },
+      {
+        "kind": "Additional",
+        "code": "GCZ",
+        "text": "glauconietzand"
+      },
+      {
+        "kind": "Additional",
+        "code": "GOZ",
+        "text": "goethietzand"
+      },
+      {
+        "kind": "Additional",
+        "code": "SHE",
+        "text": "schelpen"
+      },
+      {
+        "kind": "Additional",
+        "code": "SLI",
+        "text": "slib"
+      },
+      {
+        "kind": "Additional",
+        "code": "KAS",
+        "text": "kalksteen"
+      },
+      {
+        "kind": "Additional",
+        "code": "LEI",
+        "text": "leisteen"
+      },
+      {
+        "kind": "Additional",
+        "code": "MER",
+        "text": "mergel"
+      },
+      {
+        "kind": "Additional",
+        "code": "SHA",
+        "text": "schalie"
+      },
+      {
+        "kind": "Additional",
+        "code": "ZNS",
+        "text": "zandsteen"
+      },
+      {
+        "kind": "Additional",
+        "code": "GES",
+        "text": "vast gesteente"
+      },
+      {
+        "kind": "Additional",
+        "code": "AF",
+        "text": "afval"
+      },
+      {
+        "kind": "Additional",
+        "code": "AS",
+        "text": "asfalt"
+      },
+      {
+        "kind": "Additional",
+        "code": "BE",
+        "text": "beton"
+      },
+      {
+        "kind": "Additional",
+        "code": "BI",
+        "text": "bitumen"
+      },
+      {
+        "kind": "Additional",
+        "code": "BT",
+        "text": "ballast"
+      },
+      {
+        "kind": "Additional",
+        "code": "BST",
+        "text": "baksteen"
+      },
+      {
+        "kind": "Additional",
+        "code": "GI",
+        "text": "gips"
+      },
+      {
+        "kind": "Additional",
+        "code": "GA",
+        "text": "glas"
+      },
+      {
+        "kind": "Additional",
+        "code": "HK",
+        "text": "houtskool"
+      },
+      {
+        "kind": "Additional",
+        "code": "HU",
+        "text": "huisvuil"
+      },
+      {
+        "kind": "Additional",
+        "code": "KA",
+        "text": "kalk"
+      },
+      {
+        "kind": "Additional",
+        "code": "KG",
+        "text": "kolengruis"
+      },
+      {
+        "kind": "Additional",
+        "code": "KO",
+        "text": "kolen"
+      },
+      {
+        "kind": "Additional",
+        "code": "KT",
+        "text": "krijt"
+      },
+      {
+        "kind": "Additional",
+        "code": "ME",
+        "text": "metaal"
+      },
+      {
+        "kind": "Additional",
+        "code": "MI",
+        "text": "mijnsteen"
+      },
+      {
+        "kind": "Additional",
+        "code": "OE",
+        "text": "oer"
+      },
+      {
+        "kind": "Additional",
+        "code": "PL",
+        "text": "planten"
+      },
+      {
+        "kind": "Additional",
+        "code": "PU",
+        "text": "puin"
+      },
+      {
+        "kind": "Additional",
+        "code": "SI",
+        "text": "sintels"
+      },
+      {
+        "kind": "Additional",
+        "code": "SL",
+        "text": "slakken"
+      },
+      {
+        "kind": "Additional",
+        "code": "WO",
+        "text": "wortels"
+      },
+      {
+        "kind": "Additional",
+        "code": "YZ",
+        "text": "ijzer"
+      }
+    ],
+    "layerCodes": [
+      {
+        "kind": "Main colour",
+        "code": "BL",
+        "text": "blauw"
+      },
+      {
+        "kind": "Main colour",
+        "code": "BR",
+        "text": "bruin"
+      },
+      {
+        "kind": "Main colour",
+        "code": "GE",
+        "text": "geel"
+      },
+      {
+        "kind": "Main colour",
+        "code": "GN",
+        "text": "groen"
+      },
+      {
+        "kind": "Main colour",
+        "code": "GR",
+        "text": "grijs"
+      },
+      {
+        "kind": "Main colour",
+        "code": "OL",
+        "text": "olijf"
+      },
+      {
+        "kind": "Main colour",
+        "code": "OR",
+        "text": "oranje"
+      },
+      {
+        "kind": "Main colour",
+        "code": "PA",
+        "text": "paars"
+      },
+      {
+        "kind": "Main colour",
+        "code": "RO",
+        "text": "rood"
+      },
+      {
+        "kind": "Main colour",
+        "code": "WI",
+        "text": "wit"
+      },
+      {
+        "kind": "Main colour",
+        "code": "RZ",
+        "text": "roze"
+      },
+      {
+        "kind": "Main colour",
+        "code": "ZW",
+        "text": "zwart"
+      },
+      {
+        "kind": "Second colour",
+        "code": "TBL",
+        "text": "blauw-"
+      },
+      {
+        "kind": "Second colour",
+        "code": "TBR",
+        "text": "bruin-"
+      },
+      {
+        "kind": "Second colour",
+        "code": "TGE",
+        "text": "geel-"
+      },
+      {
+        "kind": "Second colour",
+        "code": "TGN",
+        "text": "groen-"
+      },
+      {
+        "kind": "Second colour",
+        "code": "TGR",
+        "text": "grijs-"
+      },
+      {
+        "kind": "Second colour",
+        "code": "TOL",
+        "text": "olijf-"
+      },
+      {
+        "kind": "Second colour",
+        "code": "TOR",
+        "text": "oranje-"
+      },
+      {
+        "kind": "Second colour",
+        "code": "TPA",
+        "text": "paars-"
+      },
+      {
+        "kind": "Second colour",
+        "code": "TRO",
+        "text": "rood-"
+      },
+      {
+        "kind": "Second colour",
+        "code": "TWI",
+        "text": "wit-"
+      },
+      {
+        "kind": "Second colour",
+        "code": "TRZ",
+        "text": "roze-"
+      },
+      {
+        "kind": "Second colour",
+        "code": "TZW",
+        "text": "zwart-"
+      },
+      {
+        "kind": "Colour intensity",
+        "code": "LI",
+        "text": "licht"
+      },
+      {
+        "kind": "Colour intensity",
+        "code": "DO",
+        "text": "donker"
+      },
+      {
+        "kind": "Sand median class",
+        "code": "ZUF",
+        "text": "uiterst fijn"
+      },
+      {
+        "kind": "Sand median class",
+        "code": "ZZF",
+        "text": "zeer fijn"
+      },
+      {
+        "kind": "Sand median class",
+        "code": "ZMF",
+        "text": "matig fijn"
+      },
+      {
+        "kind": "Sand median class",
+        "code": "ZMG",
+        "text": "matig grof"
+      },
+      {
+        "kind": "Sand median class",
+        "code": "ZZG",
+        "text": "zeer grof"
+      },
+      {
+        "kind": "Sand median class",
+        "code": "ZUG",
+        "text": "uiterst grof"
+      },
+      {
+        "kind": "Sand spread",
+        "code": "SZK",
+        "text": "zeer kleine spreiding"
+      },
+      {
+        "kind": "Sand spread",
+        "code": "SMK",
+        "text": "matig kleine spreiding"
+      },
+      {
+        "kind": "Sand spread",
+        "code": "SMG",
+        "text": "matig grote spreiding"
+      },
+      {
+        "kind": "Sand spread",
+        "code": "SZG",
+        "text": "zeer grote spreiding"
+      },
+      {
+        "kind": "Sand spread",
+        "code": "STW",
+        "text": "tweetoppige spreiding"
+      },
+      {
+        "kind": "Grain shape",
+        "code": "ZZH",
+        "text": "sterk hoekig"
+      },
+      {
+        "kind": "Grain shape",
+        "code": "ZHK",
+        "text": "hoekig"
+      },
+      {
+        "kind": "Grain shape",
+        "code": "ZMH",
+        "text": "matig hoekig"
+      },
+      {
+        "kind": "Grain shape",
+        "code": "ZMA",
+        "text": "matig afgerond"
+      },
+      {
+        "kind": "Grain shape",
+        "code": "ZAF",
+        "text": "afgerond"
+      },
+      {
+        "kind": "Grain shape",
+        "code": "ZSA",
+        "text": "sterk afgerond"
+      },
+      {
+        "kind": "Gravel median class",
+        "code": "GFN",
+        "text": "fijn grind"
+      },
+      {
+        "kind": "Gravel median class",
+        "code": "GMG",
+        "text": "matig grof grind"
+      },
+      {
+        "kind": "Gravel median class",
+        "code": "GZG",
+        "text": "zeer grof grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "FN1",
+        "text": "spoor fijn grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "FN2",
+        "text": "weinig fijn grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "FN3",
+        "text": "veel fijn grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "FN4",
+        "text": "zeer veel fijn grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "FN5",
+        "text": "uiterst veel fijn grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "MG1",
+        "text": "spoor matig grof grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "MG2",
+        "text": "weinig matig grof grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "MG3",
+        "text": "veel matig grof grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "MG4",
+        "text": "zeer veel matig grof grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "MG5",
+        "text": "uiterst veel matig grof grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "GG1",
+        "text": "spoor zeer grof grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "GG2",
+        "text": "weinig zeer grof grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "GG3",
+        "text": "veel zeer grof grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "GG4",
+        "text": "zeer veel zeer grof grind"
+      },
+      {
+        "kind": "Gravel fraction",
+        "code": "GG5",
+        "text": "uiterst veel zeer grof grind"
+      },
+      {
+        "kind": "Peat amorphosity",
+        "code": "AV1",
+        "text": "zwak amorf"
+      },
+      {
+        "kind": "Peat amorphosity",
+        "code": "AV2",
+        "text": "matig amorf"
+      },
+      {
+        "kind": "Peat amorphosity",
+        "code": "AV3",
+        "text": "sterk amorf"
+      },
+      {
+        "kind": "Peat type",
+        "code": "BSV",
+        "text": "bosveen"
+      },
+      {
+        "kind": "Peat type",
+        "code": "HEV",
+        "text": "heideveen"
+      },
+      {
+        "kind": "Peat type",
+        "code": "MOV",
+        "text": "mosveen"
+      },
+      {
+        "kind": "Peat type",
+        "code": "RIV",
+        "text": "rietveen"
+      },
+      {
+        "kind": "Peat type",
+        "code": "SZV",
+        "text": "Scheuchzeriaveen"
+      },
+      {
+        "kind": "Peat type",
+        "code": "VMV",
+        "text": "veenmosveen"
+      },
+      {
+        "kind": "Peat type",
+        "code": "WOV",
+        "text": "wollegrasveen"
+      },
+      {
+        "kind": "Peat type",
+        "code": "ZEV",
+        "text": "zeggeveen"
+      },
+      {
+        "kind": "Consistency",
+        "code": "KZSL",
+        "text": "zeer slap"
+      },
+      {
+        "kind": "Consistency",
+        "code": "KSLA",
+        "text": "slap"
+      },
+      {
+        "kind": "Consistency",
+        "code": "KMSL",
+        "text": "matig slap"
+      },
+      {
+        "kind": "Consistency",
+        "code": "KMST",
+        "text": "matig stevig"
+      },
+      {
+        "kind": "Consistency",
+        "code": "KSTV",
+        "text": "stevig"
+      },
+      {
+        "kind": "Consistency",
+        "code": "KZST",
+        "text": "zeer stevig"
+      },
+      {
+        "kind": "Consistency",
+        "code": "KHRD",
+        "text": "hard"
+      },
+      {
+        "kind": "Consistency",
+        "code": "KZHR",
+        "text": "zeer hard"
+      },
+      {
+        "kind": "Consistency",
+        "code": "LZSL",
+        "text": "zeer slap"
+      },
+      {
+        "kind": "Consistency",
+        "code": "LSLA",
+        "text": "slap"
+      },
+      {
+        "kind": "Consistency",
+        "code": "LMSL",
+        "text": "matig slap"
+      },
+      {
+        "kind": "Consistency",
+        "code": "LMST",
+        "text": "matig stevig"
+      },
+      {
+        "kind": "Consistency",
+        "code": "LSTV",
+        "text": "stevig"
+      },
+      {
+        "kind": "Consistency",
+        "code": "LZST",
+        "text": "zeer stevig"
+      },
+      {
+        "kind": "Consistency",
+        "code": "LHRD",
+        "text": "hard"
+      },
+      {
+        "kind": "Consistency",
+        "code": "LZHR",
+        "text": "zeer hard"
+      },
+      {
+        "kind": "Consistency",
+        "code": "VZSL",
+        "text": "zeer slap"
+      },
+      {
+        "kind": "Consistency",
+        "code": "VSLA",
+        "text": "slap"
+      },
+      {
+        "kind": "Consistency",
+        "code": "VMSL",
+        "text": "matig slap"
+      },
+      {
+        "kind": "Consistency",
+        "code": "VMST",
+        "text": "matig stevig"
+      },
+      {
+        "kind": "Consistency",
+        "code": "VSTV",
+        "text": "stevig"
+      },
+      {
+        "kind": "Sand compaction",
+        "code": "LOS",
+        "text": "los gepakt"
+      },
+      {
+        "kind": "Sand compaction",
+        "code": "NOR",
+        "text": "normaal gepakt"
+      },
+      {
+        "kind": "Sand compaction",
+        "code": "VAS",
+        "text": "vast gepakt"
+      },
+      {
+        "kind": "Rock hardness",
+        "code": "VGZZ",
+        "text": "zeer zacht"
+      },
+      {
+        "kind": "Rock hardness",
+        "code": "VGZA",
+        "text": "zacht"
+      },
+      {
+        "kind": "Rock hardness",
+        "code": "VGMZ",
+        "text": "matig zacht"
+      },
+      {
+        "kind": "Rock hardness",
+        "code": "VGMH",
+        "text": "matig hard"
+      },
+      {
+        "kind": "Rock hardness",
+        "code": "VGHA",
+        "text": "hard"
+      },
+      {
+        "kind": "Rock hardness",
+        "code": "VGZH",
+        "text": "zeer hard"
+      },
+      {
+        "kind": "Rock hardness",
+        "code": "VGEH",
+        "text": "extreem hard"
+      },
+      {
+        "kind": "Shell content",
+        "code": "SCH0",
+        "text": "geen schelpmateriaal"
+      },
+      {
+        "kind": "Shell content",
+        "code": "SCH1",
+        "text": "spoor schelpmateriaal"
+      },
+      {
+        "kind": "Shell content",
+        "code": "SCH2",
+        "text": "weinig schelpmateriaal"
+      },
+      {
+        "kind": "Shell content",
+        "code": "SCH3",
+        "text": "veel schelpmateriaal"
+      },
+      {
+        "kind": "Calcium carbonate content",
+        "code": "CA1",
+        "text": "kalkloos"
+      },
+      {
+        "kind": "Calcium carbonate content",
+        "code": "CA2",
+        "text": "kalkarm"
+      },
+      {
+        "kind": "Calcium carbonate content",
+        "code": "CA3",
+        "text": "kalkrijk"
+      },
+      {
+        "kind": "Glauconite content",
+        "code": "GC0",
+        "text": "geen glauconiet"
+      },
+      {
+        "kind": "Glauconite content",
+        "code": "GC1",
+        "text": "spoor glauconiet"
+      },
+      {
+        "kind": "Glauconite content",
+        "code": "GC2",
+        "text": "weinig glauconiet"
+      },
+      {
+        "kind": "Glauconite content",
+        "code": "GC3",
+        "text": "veel glauconiet"
+      },
+      {
+        "kind": "Glauconite content",
+        "code": "GC4",
+        "text": "zeer veel glauconiet"
+      },
+      {
+        "kind": "Glauconite content",
+        "code": "GC5",
+        "text": "uiterst veel glauconiet"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "BST1",
+        "text": "spoor baksteen"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "BST2",
+        "text": "weinig baksteen"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "BST3",
+        "text": "veel baksteen"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "PUR1",
+        "text": "spoor puinresten"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "PUR2",
+        "text": "weinig puinresten"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "PUR3",
+        "text": "veel puinresten"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "SIN1",
+        "text": "spoor sintels"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "SIN2",
+        "text": "weinig sintels"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "SIN3",
+        "text": "veel sintels"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "STO1",
+        "text": "spoor stortsteen"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "STO2",
+        "text": "weinig stortsteen"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "STO3",
+        "text": "veel stortsteen"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "VUI1",
+        "text": "spoor vuilnis"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "VUI2",
+        "text": "weinig vuilnis"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "VUI3",
+        "text": "veel vuilnis"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "GL",
+        "text": "gley"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "RT",
+        "text": "roest"
+      },
+      {
+        "kind": "Anthropogenic admixture",
+        "code": "SE",
+        "text": "silex"
+      },
+      {
+        "kind": "Layering",
+        "code": "BIO",
+        "text": "bioturbatie"
+      },
+      {
+        "kind": "Layering",
+        "code": "DWO",
+        "text": "doorworteling"
+      },
+      {
+        "kind": "Layering",
+        "code": "GCM",
+        "text": "cm-gelaagdheid"
+      },
+      {
+        "kind": "Layering",
+        "code": "GDM",
+        "text": "dm-gelaagdheid"
+      },
+      {
+        "kind": "Layering",
+        "code": "GDU",
+        "text": "dubbeltjes-gelaagdheid"
+      },
+      {
+        "kind": "Layering",
+        "code": "GMM",
+        "text": "mm-gelaagdheid"
+      },
+      {
+        "kind": "Layering",
+        "code": "GRG",
+        "text": "graafgangen"
+      },
+      {
+        "kind": "Layering",
+        "code": "GSC",
+        "text": "scheve gelaagdheid"
+      },
+      {
+        "kind": "Layering",
+        "code": "GSP",
+        "text": "spekkoek-gelaagdheid"
+      },
+      {
+        "kind": "Layering",
+        "code": "HOM",
+        "text": "homogeen"
+      },
+      {
+        "kind": "Layering",
+        "code": "GE1",
+        "text": "zwak gelaagd"
+      },
+      {
+        "kind": "Layering",
+        "code": "GE2",
+        "text": "weinig gelaagd"
+      },
+      {
+        "kind": "Layering",
+        "code": "GE3",
+        "text": "sterk gelaagd"
+      },
+      {
+        "kind": "Layering",
+        "code": "GEX",
+        "text": "gelaagd"
+      },
+      {
+        "kind": "Layering",
+        "code": "STGL",
+        "text": "met grindlagen"
+      },
+      {
+        "kind": "Layering",
+        "code": "STKL",
+        "text": "met kleilagen"
+      },
+      {
+        "kind": "Layering",
+        "code": "STLL",
+        "text": "met leemlagen"
+      },
+      {
+        "kind": "Layering",
+        "code": "STSL",
+        "text": "met stenenlagen"
+      },
+      {
+        "kind": "Layering",
+        "code": "STVL",
+        "text": "met veenlagen"
+      },
+      {
+        "kind": "Layering",
+        "code": "STZL",
+        "text": "met zandlagen"
+      },
+      {
+        "kind": "Layering",
+        "code": "STBR",
+        "text": "met bruinkoollagen"
+      },
+      {
+        "kind": "Layering",
+        "code": "STDE",
+        "text": "met detrituslagen"
+      },
+      {
+        "kind": "Layering",
+        "code": "STGY",
+        "text": "met gyttjalagen"
+      },
+      {
+        "kind": "Layering",
+        "code": "STSC",
+        "text": "met schelpenlagen"
+      },
+      {
+        "kind": "Geological interpretation",
+        "code": "ANT",
+        "text": "Antropogeen"
+      },
+      {
+        "kind": "Geological interpretation",
+        "code": "BOO",
+        "text": "Boomse klei"
+      },
+      {
+        "kind": "Geological interpretation",
+        "code": "DEZ",
+        "text": "dekzand"
+      },
+      {
+        "kind": "Geological interpretation",
+        "code": "KEL",
+        "text": "keileem"
+      },
+      {
+        "kind": "Geological interpretation",
+        "code": "LSS",
+        "text": "loess"
+      },
+      {
+        "kind": "Geological interpretation",
+        "code": "POK",
+        "text": "potklei"
+      },
+      {
+        "kind": "Geological interpretation",
+        "code": "WAR",
+        "text": "warven"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "DR",
+        "text": "Formatie van Drente"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "EC",
+        "text": "Formatie van Echteld"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "KR",
+        "text": "Formatie van Kreftenheye"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "NA",
+        "text": "Formatie van Naaldwijk"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "NI",
+        "text": "Formatie van Nieuwkoop"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "TW",
+        "text": "Formatie van Twente"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "WA",
+        "text": "Formatie van Waalre"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "AP",
+        "text": "Formatie van Appelscha"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "BE",
+        "text": "Formatie van Beegden"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "BR",
+        "text": "Formatie van Breda"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "BX",
+        "text": "Formatie van Boxtel"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "DN",
+        "text": "Formatie van Drachten"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "DO",
+        "text": "Formatie van Dongen"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "EE",
+        "text": "Eem Formatie"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "GE",
+        "text": "Door landijs gestuwde afzettingen"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "IE",
+        "text": "Formatie van Inden"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "KI",
+        "text": "Kiezeloöliet Formatie"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "KW",
+        "text": "Formatie van Koewacht"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "MS",
+        "text": "Formatie van Maassluis"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "OO",
+        "text": "Formatie van Oosterhout"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "PE",
+        "text": "Formatie van Peelo"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "RU",
+        "text": "Rupel Formatie"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "ST",
+        "text": "Formatie van Sterksel"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "SY",
+        "text": "Formatie van Stramproy"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "TO",
+        "text": "Formatie van Tongeren"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "UR",
+        "text": "Formatie van Urk"
+      },
+      {
+        "kind": "Stratigraphic unit",
+        "code": "WB",
+        "text": "Formatie van Woudenberg"
+      }
+    ]
+  }
+}

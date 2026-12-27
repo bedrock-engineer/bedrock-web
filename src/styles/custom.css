@@ -284,6 +284,11 @@ a {
     list-style: circle;
     padding-inline-start: 1.5em;
   }
+
+  /* Long lines scroll in the block instead of widening the page */
+  & pre {
+    overflow-x: auto;
+  }
 }
 
 /* Vite's CSS chunking declares @layer starlight.core before starlight.reset,
