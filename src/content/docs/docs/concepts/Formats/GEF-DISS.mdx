@@ -12,7 +12,7 @@ GEF-DISS-Report is the GEF format for dissipation tests.
 In a dissipation test, the cone is stopped during a [cone penetration test](/docs/concepts/formats/gef-cpt/) (CPT) and the pore pressure is measured over time.
 Pushing in the cone changes the pore pressure in the soil around it. How fast that change disappears is a measure for the permeability of the layer.
 
-There is one version, 1.0.0, from November 2000. The format is based on GEF-CPT and shares most of its header, so this page only covers what is different.
+There is one version, 1.0.0, from November 2000.A GEF-DISS-Report is always related to a GEF-CPT-Report.
 
 <LinkCard
   title="GEF-CPT-Report"
@@ -52,17 +52,16 @@ This is a shortened version of the example in the spec, with made-up data:
 
 The cone resistance is there as a check. The cone should stay at the same depth, and if it moves the pore pressure can change a lot. That shows in the cone resistance.
 
-The other [column quantities of GEF-CPT](/docs/concepts/formats/gef-cpt/#column-quantities) from 1 to 20 can be used too.
+The spec also lists quantities 1 to 20, with the same meaning as in the [column quantities of GEF-CPT](/docs/concepts/formats/gef-cpt/#column-quantities). They can be used for extra columns, such as penetration length (1).
 
 <Aside type="caution" title="Time has two numbers">
-  Quantity 21 is time in a GEF-DISS file, but inclination in X direction in a
-  GEF-CPT file from version 1.1.2. Files from the BRO use 12, the general number
-  for time, instead of 21.
+  The spec uses quantity 21 for the time since the start of the test. The files
+  we have seen all use 12, the general number for time, instead.
 </Aside>
 
 ## Link to the CPT
 
-`#PARENT` is compulsory and says which CPT the test belongs to, and at what depth it was done:
+`#PARENT` is compulsory and says which CPT the test belongs to, and at what depth it was done. All items except `explanation` are compulsory:
 
 `#PARENT = reference, value, unit, quantity, type, explanation`
 
@@ -70,6 +69,8 @@ The other [column quantities of GEF-CPT](/docs/concepts/formats/gef-cpt/#column-
 - `value`, `unit` and `quantity` are the penetration length at which the test was done.
 - `type` is the type of the file that is linked to: 1 for a CPT.
 - `explanation` is optional.
+
+Not all files follow this. Some leave out the unit or the type, and some give type 2, the type of the dissipation test itself.
 
 The depth of the test is only in this line, unless the file also has a column with the penetration length. The CPT file can link back with `#CHILD`, which starts with a sequence number:
 
@@ -92,19 +93,33 @@ These are the types:
 
 ## Header Keywords
 
-The [measurement variables](/docs/concepts/formats/gef-cpt/#measurement-variables), [measurement texts](/docs/concepts/formats/gef-cpt/#measurement-text-variables) and [reference systems](/docs/concepts/formats/gef-cpt/#horizontal-reference-system) are those of GEF-CPT.
-The keywords that are [compulsory in GEF-CPT](/docs/concepts/formats/gef-cpt/#required) are compulsory here too, and so are these:
+These keywords are compulsory:
 
 | Keyword              | Meaning                                                   |
 | -------------------- | --------------------------------------------------------- |
+| `#GEFID`             | Version of GEF: 1, 1, 0, because the file uses `#PARENT`  |
+| `#REPORTCODE`        | `GEF-DISS-Report, 1, 0, 0`                                |
 | `#PARENT`            | The CPT that the test belongs to                          |
+| `#COLUMN`            | Number of columns in the data block                       |
+| `#COLUMNINFO`        | Unit, name and quantity number of a column                |
+| `#LASTSCAN`          | Number of rows in the data block                          |
+| `#COMPANYID`         | Company that did the test                                 |
+| `#FILEOWNER`         | Person responsible for the file                           |
+| `#FILEDATE`          | Date of the file: year, month, day                        |
+| `#PROJECTID`         | Project number                                            |
+| `#TESTID`            | Name of the test                                          |
 | `#MEASUREMENTTEXT` 4 | Cone type and serial number                               |
 | `#MEASUREMENTTEXT` 5 | Mass and geometry of the probe apparatus, incl. anchoring |
 | `#MEASUREMENTTEXT` 6 | Applied standard, including class                         |
+| `#MEASUREMENTTEXT` 9 | Fixed horizontal level, usually ground level              |
 | `#MEASUREMENTVAR` 1  | Nominal surface area of the cone tip                      |
 | `#MEASUREMENTVAR` 3  | Net surface area quotient of the cone tip                 |
 | `#MEASUREMENTVAR` 12 | Type of cone penetration test                             |
 | `#MEASUREMENTVAR` 13 | Pre-excavated depth                                       |
+| `#EOH`               | End of the header                                         |
+
+The other keywords, such as `#XYID`, `#ZID`, `#STARTDATE` and `#COLUMNVOID`, are optional.
+The numbers of the [measurement variables](/docs/concepts/formats/gef-cpt/#measurement-variables) and [measurement texts](/docs/concepts/formats/gef-cpt/#measurement-text-variables) are reserved for the same quantities in both specs, and the [reference systems](/docs/concepts/formats/gef-cpt/#horizontal-reference-system) use the same codes.
 
 ## Sources
 
