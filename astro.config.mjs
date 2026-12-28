@@ -159,12 +159,14 @@ export default defineConfig({
     // Concepts topic; the /explanation/* entries cover pre-restructure URLs.
     "/docs/bedrock-ge/explanation/gi-to-geospatial": "/docs/concepts/gi-to-geospatial/",
     "/docs/bedrock-ge/explanation/hierarchical-structure": "/docs/concepts/hierarchical-structure/",
-    "/docs/bedrock-ge/explanation/concepts/open-source": "/docs/concepts/open-source/",
+    "/docs/bedrock-ge/explanation/concepts/open-source": "/docs/concepts/open-standards/",
     "/docs/bedrock-ge/explanation/concepts/open-standards": "/docs/concepts/open-standards/",
     "/docs/bedrock-ge/explanation/concepts/spatial-reference-systems": "/docs/concepts/spatial-reference-systems/",
+    // The open-source page was removed; open standards is the closest match.
+    "/docs/concepts/open-source": "/docs/concepts/open-standards/",
     "/explanation/gi-to-geospatial": "/docs/concepts/gi-to-geospatial/",
     "/explanation/hierarchical-structure": "/docs/concepts/hierarchical-structure/",
-    "/explanation/concepts/open-source": "/docs/concepts/open-source/",
+    "/explanation/concepts/open-source": "/docs/concepts/open-standards/",
     "/explanation/concepts/open-standards": "/docs/concepts/open-standards/",
     "/explanation/concepts/spatial-reference-systems": "/docs/concepts/spatial-reference-systems/",
     // Format references (AGS4, GEF) moved out of the bedrock-ge reference into
