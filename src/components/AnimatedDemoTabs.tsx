@@ -53,7 +53,6 @@ export interface DemoTabsCopy {
     p1: string;
     imgAlt: string;
     caption: string;
-    speckleLink: string;
     exploreLink: string;
   };
 }
@@ -132,13 +131,6 @@ function buildTabs(t: DemoTabsCopy): TabData[] {
             <img src={kaiTakSpeckle.src} alt={t.cadBim.imgAlt} />
             <figcaption>
               {t.cadBim.caption}{" "}
-              <a
-                target="_blank"
-                className="inline-link"
-                href="https://speckle.systems"
-              >
-                {t.cadBim.speckleLink}
-              </a>{" "}
               <a
                 target="_blank"
                 className="inline-link"

@@ -41,7 +41,7 @@ export type Category = "tool" | "demo";
 export interface DemoLink {
   href: string;
   label: string;
-  // A subtitle under the label, e.g. which model of a Speckle demo
+  // A subtitle under the label, e.g. which model of a multi-model demo
   detail?: string;
 }
 
@@ -84,7 +84,7 @@ export const demos: Demo[] = [
       },
       {
         href: "https://speckle.bedrock.engineer/projects/aa7ceaba47/models/all",
-        label: "Explore Speckle demo",
+        label: "Explore BIM viewer demo",
       },
     ],
     image: kaiTakCesium,
@@ -250,9 +250,9 @@ export const demos: Demo[] = [
       "Geological data visualization in Speckle showing subsurface conditions for infrastructure planning and design coordination.",
     category: "demo",
     href: "https://speckle.bedrock.engineer/projects/370cd6bbc7/models/all",
-    linkText: "Explore Speckle demo",
+    linkText: "Explore BIM viewer demo",
     image: wekaHills,
-    imageAlt: "Weka Hills project in Speckle",
+    imageAlt: "Weka Hills project in a web-based BIM viewer",
     country: "NZ",
     sourceData: ["CSV"],
     gm: ["Geological"],
@@ -266,23 +266,23 @@ export const demos: Demo[] = [
     links: [
       {
         href: "https://app.speckle.systems/projects/adc3bec4c0/models/$zalmhaven",
-        label: "Explore Speckle demo",
+        label: "Explore BIM viewer demo",
         detail: "De Zalmhaven",
       },
       {
         href: "https://app.speckle.systems/projects/adc3bec4c0/models/$maastoren",
-        label: "Explore Speckle demo",
+        label: "Explore BIM viewer demo",
         detail: "Maastoren",
       },
       {
         href: "https://app.speckle.systems/projects/adc3bec4c0/models/$blaak-markthal",
-        label: "Explore Speckle demo",
+        label: "Explore BIM viewer demo",
         detail: "Blaak & Markthal",
       },
     ],
     image: zalmhaven,
     imageAlt:
-      "Building model of the De Zalmhaven along with foundation and GeoTOP voxel model in Speckle",
+      "Building model of the De Zalmhaven along with foundation and GeoTOP voxel model in a web-based BIM viewer",
     country: "NL",
     sourceData: ["NetCDF"],
     gm: ["Voxel", "Geological"],
