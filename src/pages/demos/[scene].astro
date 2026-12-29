@@ -1,0 +1,385 @@
+---
+import Navbar from "../../components/Navbar.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { scenes, type Scene } from "../../data/scenes";
+
+export const getStaticPaths = () =>
+  scenes.map((scene) => ({ params: { scene: scene.id }, props: { scene } }));
+
+const { scene } = Astro.props as { scene: Scene };
+const pageUrl = new URL(`/demos/${scene.id}`, Astro.site);
+
+const swatch = (colors: string[], isScale: boolean) => {
+  const steps = isScale
+    ? colors
+    : colors.flatMap((color, i) => [
+        `${color} ${(100 * i) / colors.length}%`,
+        `${color} ${(100 * (i + 1)) / colors.length}%`,
+      ]);
+  return `background: linear-gradient(to right, ${steps.join(", ")}${steps.length === 1 ? `, ${steps[0]}` : ""})`;
+};
+---
+
+<BaseLayout
+  title={`${scene.title} in 3D | Bedrock.engineer`}
+  description={scene.description}
+>
+  <link slot="head" rel="canonical" href={pageUrl} />
+
+  <div class="screen">
+    <Navbar />
+    <main id="scene" data-scene={JSON.stringify(scene)}>
+      <div id="viewer" class="viewer"></div>
+      <p id="status" class="status" role="status">Loading the models…</p>
+
+      <details id="controls" class="controls panel card-surface">
+        <summary><h1>{scene.title}</h1></summary>
+        <p>{scene.description}</p>
+        <ul>
+          {
+            scene.layers.map((layer) => (
+              <li>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="layer"
+                    value={layer.file}
+                    checked={!layer.hidden}
+                  />
+                  {layer.label}
+                </label>
+                <span class="legend">
+                  {layer.scale?.[0]}
+                  <span
+                    class="swatch"
+                    data-wide={Boolean(layer.scale)}
+                    style={swatch(layer.colors, Boolean(layer.scale))}
+                  />
+                  {layer.scale?.[1]}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        {
+          scene.map && (
+            <label class="ground">
+              Ground
+              <input
+                id="ground"
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.5"
+              />
+            </label>
+          )
+        }
+      </details>
+
+      <div
+        id="element"
+        class="element panel card-surface"
+        aria-live="polite"
+        hidden
+      >
+      </div>
+
+      <footer>
+        <span id="credits"></span>
+        <span>{scene.source}</span>
+        <span>
+          Made with <a
+            class="inline-link"
+            href="https://bedrock-engineer.github.io/bimpolars/">bimpolars</a
+          > and <a
+            class="inline-link"
+            href="https://github.com/bedrock-engineer/kijkdoos">kijkdoos</a
+          >
+        </span>
+      </footer>
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  import {
+    OPENSTREETMAP,
+    Viewer,
+    type Model,
+    type Point,
+  } from "@bedrock-engineer/kijkdoos";
+  import type { Scene } from "../../data/scenes";
+
+  const find = <E extends HTMLElement>(id: string) =>
+    document.getElementById(id) as E;
+  const scene = JSON.parse(find("scene").dataset.scene!) as Scene;
+  const folder = `/models/${scene.id}`;
+  const status = find("status");
+
+  find<HTMLDetailsElement>("controls").open =
+    matchMedia("(min-width: 48rem)").matches;
+
+  async function load(file: string): Promise<Response> {
+    const response = await fetch(`${folder}/${file}`);
+    if (!response.ok) {
+      throw new Error(`${response.url}: ${response.status}`);
+    }
+    return response;
+  }
+
+  async function loadGlb(file: string): Promise<ArrayBuffer> {
+    const { body } = await load(`${file}.glb.gzip`);
+    return new Response(
+      body!.pipeThrough(new DecompressionStream("gzip")),
+    ).arrayBuffer();
+  }
+
+  /** Hidden models can't be clicked either: three.js tests the layers for both. */
+  function show(model: Model, visible: boolean) {
+    if (visible) {
+      model.mesh.layers.enable(0);
+    } else {
+      model.mesh.layers.disable(0);
+    }
+  }
+
+  async function start() {
+    const [elements, ...glbs] = await Promise.all([
+      load("elements.json").then(
+        (response) =>
+          response.json() as Promise<Record<string, Record<string, string>>>,
+      ),
+      ...scene.layers.map(({ file }) => loadGlb(file)),
+    ]);
+    const viewer = await Viewer.create(find<HTMLDivElement>("viewer"), {
+      crs: scene.crs,
+      center: scene.center,
+      size: scene.size,
+      geoidHeight: 0,
+    });
+    const models = new Map<string, Model>();
+    for (const [i, { file, hidden }] of scene.layers.entries()) {
+      const model = await viewer.addGlb(glbs[i]);
+      models.set(file, model);
+      show(model, !hidden);
+    }
+    const { position, target } = scene.camera;
+    // A portrait screen shows less from left to right, so look from farther away
+    const distance = Math.min(Math.max(1.2 / viewer.camera.aspect, 1), 1.8);
+    viewer.lookFrom(
+      position.map((p, i) => target[i] + (p - target[i]) * distance) as Point,
+      target,
+    );
+    status.hidden = true;
+
+    const update = () => {
+      viewer.instance.renderer.shadowMap.needsUpdate = true;
+      viewer.instance.notifyChange();
+    };
+    for (const box of document.querySelectorAll<HTMLInputElement>(
+      "input[name=layer]",
+    )) {
+      box.addEventListener("change", () => {
+        show(models.get(box.value)!, box.checked);
+        update();
+      });
+    }
+
+    viewer.on("select", (ids) => {
+      const card = find("element");
+      card.hidden = !ids.length;
+      card.replaceChildren(
+        ...ids.slice(-3).map((id) => {
+          const { title, ...properties } = elements[id];
+          const list = document.createElement("dl");
+          for (const [name, value] of Object.entries(properties)) {
+            const term = document.createElement("dt");
+            const description = document.createElement("dd");
+            term.textContent = name;
+            description.textContent = value;
+            list.append(term, description);
+          }
+          const heading = document.createElement("strong");
+          heading.textContent = title;
+          const item = document.createElement("section");
+          item.append(heading, list);
+          return item;
+        }),
+      );
+    });
+
+    if (scene.map) {
+      const ground = find<HTMLInputElement>("ground");
+      viewer.groundOpacity = ground.valueAsNumber;
+      ground.addEventListener("input", () => {
+        viewer.groundOpacity = ground.valueAsNumber;
+      });
+      viewer.on("credits", (credits) => {
+        find("credits").textContent = credits.join(" · ");
+      });
+      await viewer.setMap(OPENSTREETMAP);
+    } else {
+      viewer.groundOpacity = 0;
+    }
+    Object.assign(window, { viewer }); // to try things in the browser's console
+  }
+
+  start().catch((error: unknown) => {
+    console.error(error);
+    status.hidden = false;
+    status.textContent = "The 3D models didn't load. Try to reload the page.";
+  });
+</script>
+
+<style>
+  .screen {
+    display: flex;
+    flex-direction: column;
+    block-size: 100dvh;
+  }
+
+  main {
+    position: relative;
+    flex: 1;
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .viewer {
+    position: absolute;
+    inset: 0;
+    touch-action: none;
+  }
+
+  .status {
+    position: absolute;
+    inset-block-start: 45%;
+    inset-inline: 0;
+    text-align: center;
+  }
+
+  .panel {
+    position: absolute;
+    padding: var(--space-xs) var(--space-s);
+    max-block-size: calc(100% - 2 * var(--space-s) - 2rem);
+    overflow-y: auto;
+    font-size: var(--text-sm);
+  }
+
+  .controls {
+    inset-block-start: var(--space-s);
+    inset-inline-start: var(--space-s);
+    inline-size: min(19rem, calc(100% - 2 * var(--space-s)));
+  }
+
+  .element {
+    inset-block-start: var(--space-s);
+    inset-inline-end: var(--space-s);
+    inline-size: min(17rem, calc(100% - 2 * var(--space-s)));
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  h1 {
+    display: inline;
+    font-size: var(--text-xl);
+  }
+
+  .controls > p {
+    margin-block: var(--space-2xs);
+    color: var(--color-text-muted);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.375rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li,
+  .legend,
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  li {
+    justify-content: space-between;
+  }
+
+  .legend {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .swatch {
+    inline-size: 1rem;
+    block-size: 0.75rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--border-radius-xs);
+  }
+
+  .swatch[data-wide="true"] {
+    inline-size: 4rem;
+  }
+
+  .ground {
+    margin-block-start: var(--space-2xs);
+    padding-block-start: var(--space-2xs);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .ground input {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  input {
+    accent-color: var(--color-primary);
+  }
+
+  .element :global(section + section) {
+    margin-block-start: var(--space-xs);
+  }
+
+  .element :global(dl) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.125rem 0.75rem;
+    margin: 0.25rem 0 0;
+  }
+
+  .element :global(dt) {
+    color: var(--color-text-muted);
+  }
+
+  .element :global(dd) {
+    margin: 0;
+  }
+
+  footer {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 1rem;
+    padding: 0.125rem 0.5rem;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 47.99rem) {
+    .element {
+      inset-block: auto 3.5rem;
+    }
+  }
+</style>

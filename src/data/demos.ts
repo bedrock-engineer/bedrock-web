@@ -5,6 +5,7 @@ import type { ImageMetadata } from "astro";
 const SITE = import.meta.env.SITE;
 
 import kaiTakCesium from "../assets/hk_kaitak_cesium.webp";
+import kaiTakBim from "../assets/hk-kaitak-bim-ground.webp";
 import broXmlApp from "../assets/bro-viewer.png";
 import amsterdamNoord from "../assets/nl-amsterdam-noord.webp";
 import amsterdamNoordGroundModel from "../assets/amsterdam-noord_iaeg2026-soft-soil-egm_bim-cpts-sbtn-3d.webp";
@@ -12,7 +13,7 @@ import geotop from "../assets/geotop-fences.png";
 import antwerpen from "../assets/antwerpen.png";
 import broCpt from "../assets/bro-cpt.png";
 import emeraldFre16 from "../assets/emerald-fre16.png";
-import wekaHills from "../assets/WekaHills_Speckle.webp";
+import wekaHills from "../assets/nz-weka-hills.webp";
 import zalmhaven from "../assets/zalmhaven.jpeg";
 import ifcGeoreferencer from "../assets/ifc-georeferencer.png";
 import tnw from "../assets/tnw.png";
@@ -83,11 +84,18 @@ export const demos: Demo[] = [
         label: "Explore CesiumJS demo",
       },
       {
-        href: "https://speckle.bedrock.engineer/projects/aa7ceaba47/models/all",
-        label: "Explore Speckle demo",
+        href: "/demos/hk-kaitak",
+        label: "Explore BIM and ground data in 3D",
       },
     ],
     image: kaiTakCesium,
+    slides: [
+      {
+        image: kaiTakBim,
+        alt: "Boreholes under a building design in Kai Tak, among the road tunnels and the buildings of Hong Kong",
+        href: "/demos/hk-kaitak",
+      },
+    ],
     country: "HK",
     sourceData: ["AGS"],
     gm: ["Geotechnical"],
@@ -244,15 +252,16 @@ export const demos: Demo[] = [
     gm: ["Geophysical", "Geotechnical"],
   },
   {
-    id: "weka-hills-speckle",
+    id: "weka-hills",
     title: "Weka Hills",
     description:
-      "Geological data visualization in Speckle showing subsurface conditions for infrastructure planning and design coordination.",
+      "A Leapfrog ground model of a made-up place in New Zealand, with its boreholes and the design of a tunnel and a road, in 3D in the browser.",
     category: "demo",
-    href: "https://speckle.bedrock.engineer/projects/370cd6bbc7/models/all",
-    linkText: "Explore Speckle demo",
+    href: "/demos/nz-weka-hills",
+    linkText: "Explore 3D demo",
     image: wekaHills,
-    imageAlt: "Weka Hills project in Speckle",
+    imageAlt:
+      "Weka Hills ground model with the limestone taken off, showing the tunnel and the boreholes",
     country: "NZ",
     sourceData: ["CSV"],
     gm: ["Geological"],
