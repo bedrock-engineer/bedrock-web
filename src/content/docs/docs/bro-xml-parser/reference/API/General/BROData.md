@@ -8,17 +8,17 @@ editUrl: false
 # Type Alias: BROData
 
 ```ts
-type BROData = DataByType[BROFileType];
+type BROData = DataByType[BROType];
 ```
 
-Defined in: [src/types/index.ts:223](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L223)
+Defined in: [src/types/index.ts:106](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/types/index.ts#L106)
 
-Union type for all BRO data types, derived from DataByType.
+Union type for all BRO data types.
 
-Discriminated on the top-level `dataType` field:
+Discriminated on the top-level `broType` field:
 ```typescript
-const data = parser.parse(xmlText);
-if (data.dataType === 'CPT') {
+const data = parse(xmlText);
+if (data.broType === 'CPT') {
   // data is narrowed to CPTData
 }
 ```

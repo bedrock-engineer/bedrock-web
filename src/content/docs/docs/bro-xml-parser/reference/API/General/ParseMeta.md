@@ -5,26 +5,16 @@ next: false
 editUrl: false
 ---
 
-# Interface: ParseMeta\<T\>
+# Interface: ParseMeta
 
-Defined in: [src/types/index.ts:26](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L26)
+Defined in: [src/types/index.ts:14](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/types/index.ts#L14)
 
-Metadata about the parsed document
-
-Contains schema version information and any warnings
-encountered during parsing.
-
-## Type Parameters
-
-| Type Parameter | Default type |
-| ------ | ------ |
-| `T` *extends* [`BROFileType`](/docs/bro-xml-parser/reference/api/general/brofiletype/) | [`BROFileType`](/docs/bro-xml-parser/reference/api/general/brofiletype/) |
+About the parsed document: its schema version, and what was warned about.
 
 ## Properties
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="schemaversion"></a> `schemaVersion` | `string` | Schema version detected in the document (e.g., "1.1", "2.0") | [src/types/index.ts:30](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L30) |
-| <a id="schemanamespace"></a> `schemaNamespace` | `string` | Full namespace URI of the schema | [src/types/index.ts:35](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L35) |
-| <a id="datatype"></a> `dataType` | `T` | Data type detected. Fixed to its own literal per `*Data` type (e.g. `CPTData` → `"CPT"`). To narrow a [BROData](/docs/bro-xml-parser/reference/api/general/brodata/), switch on the top-level `data.dataType` (TypeScript does not narrow on a nested discriminant). | [src/types/index.ts:42](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L42) |
-| <a id="warnings"></a> `warnings` | `string`[] | Warnings encountered during parsing Non-fatal issues like: - Parsing with older/newer minor version than supported - Optional fields with unexpected formats | [src/types/index.ts:51](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L51) |
+| <a id="schemaversion"></a> `schemaVersion` | `string` | The version in the document's namespace, such as `1.1`, or a bare major such as `3`. | [src/types/index.ts:16](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/types/index.ts#L16) |
+| <a id="schemanamespace"></a> `schemaNamespace` | `string` | The namespace of the document. | [src/types/index.ts:19](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/types/index.ts#L19) |
+| <a id="warnings"></a> `warnings` | `string`[] | What the reader warns about, each with where in the document it is: a value it could not read (which is then `null`), an element or text the schema does not read, and a document of another minor version than the schema's. | [src/types/index.ts:26](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/types/index.ts#L26) |

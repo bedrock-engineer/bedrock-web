@@ -8,22 +8,10 @@ editUrl: false
 # Type Alias: GMWData
 
 ```ts
-type GMWData = object & Produced<typeof GMW_PRODUCER>;
+type GMWData = EntryData<"GMW", GMWObject>;
 ```
 
-Defined in: [src/types/index.ts:251](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L251)
+Defined in: [src/types/index.ts:72](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/types/index.ts#L72)
 
-Complete GMW (groundwater monitoring well) data.
-
-The registration object carries well-level metadata plus one or more
-monitoring tubes. Inferred from `GMW_PRODUCER`; `meta` (parse
-metadata) and the optional user-set `alias` are the only fields not produced
-from the XML.
-
-## Type Declaration
-
-| Name | Type | Defined in |
-| ------ | ------ | ------ |
-| `dataType` | `"GMW"` | [src/types/index.ts:251](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L251) |
-| `meta` | [`ParseMeta`](/docs/bro-xml-parser/reference/api/general/parsemeta/)\<`"GMW"`\> | [src/types/index.ts:251](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L251) |
-| `alias?` | `string` | [src/types/index.ts:251](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L251) |
+A parsed GMW (groundwater monitoring well). [GMWObject](/docs/bro-xml-parser/reference/api/general/gmwobject/) is generated from its
+object schema.

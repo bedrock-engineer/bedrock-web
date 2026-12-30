@@ -6,30 +6,40 @@ sidebar:
 ---
 
 The pages under **API** are generated from the library's TypeScript source and
-TSDoc comments. This page summarises the main entry points.
+its doc comments. This page lists the entry points and what each exports.
 
-## BROParser
+## Parse functions
 
-`BROParser` is the entry class. Construct it with an `XMLAdapter` for your
-environment, then call one of the parse methods.
+Each parse function takes the XML text and, optionally, a
+[`select`](/docs/bro-xml-parser/guides/select/) mask.
 
-| Method                            | Returns     | Description                     |
-| --------------------------------- | ----------- | ------------------------------- |
-| `parse(xml)`                      | `BROData`   | Detect the type and parse       |
-| `parseCPT(xml)`                   | `CPTData`   | Parse a CPT file                |
-| `parseBHRGT(xml)`                 | `BHRGTData` | Parse a BHR-GT file             |
-| `parseBHRG(xml)`                  | `BHRGData`  | Parse a BHR-G file              |
-| `parseCustom(xml, schema, type?)` | `T`         | Parse with a [custom schema](/docs/bro-xml-parser/guides/custom-schemas/) |
+| Function                    | Returns     | Reads                                   |
+| --------------------------- | ----------- | --------------------------------------- |
+| `parse(xml)`                | `BROData`   | any of the five, detected from the namespace |
+| `parseCPT(xml, { select }?)`   | `CPTData`   | a cone penetration test                 |
+| `parseBHRGT(xml, { select }?)` | `BHRGTData` | a geotechnical borehole                 |
+| `parseBHRG(xml, { select }?)`  | `BHRGData`  | a geological borehole                   |
+| `parseGMW(xml, { select }?)`   | `GMWData`   | a groundwater monitoring well           |
+| `parseGLD(xml, { select }?)`   | `GLDData`   | a groundwater level dossier             |
 
-## Namespaces
+## Entry points
 
-- `resolvers` holds the built-in field converters used in custom schemas.
-- `presets` holds ready-made schemas for common extractions.
+| Import                                             | Exports                                                       |
+| -------------------------------------------------- | ------------------------------------------------------------- |
+| `@bedrock-engineer/bro-xml-parser`                 | the parse functions, types, `*_UNITS`, `BROParseError`, `SUPPORTED_VERSIONS` |
+| `@bedrock-engineer/bro-xml-parser/browser`         | the same, reading with the native DOM                         |
+| `@bedrock-engineer/bro-xml-parser/xmldom`          | the same, reading with `@xmldom/xmldom` and `xpath`           |
+| `@bedrock-engineer/bro-xml-parser/reference-codes` | `describe` and the reference code tables                      |
+| `@bedrock-engineer/bro-xml-parser/colors`          | `getSoilColor`, `BRO_SOIL_COLORS`                             |
 
-## Supported schemas
+The bare package name resolves to `/browser` or `/xmldom` by export condition;
+see [Getting started](/docs/bro-xml-parser/getting-started/#the-same-import-everywhere).
 
-| Type   | Schema version |
-| ------ | -------------- |
-| CPT    | `dscpt/1.1`    |
-| BHR-GT | `dsbhr-gt/2.1` |
-| BHR-G  | `dsbhrg/3.1`   |
+## Types
+
+`CPTObject`, `BHRGTObject`, `BHRGObject`, `GMWObject` and `GLDObject` are the
+root objects of each BRO type, and the objects inside them are under the
+namespaces `CPT`, `BHRGT`, `BHRG`, `GMW` and `GLD` (`CPT.Trajectory`,
+`BHRGT.Layer`, `GLD.MeasureTVP`). `CPTData` and the other `*Data` types add
+`broType` and `meta` to the root object. The value types are `Coded`,
+`Measure`, `Location` and `VoidReason`.

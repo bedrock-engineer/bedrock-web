@@ -1,0 +1,86 @@
+---
+title: BHRGT
+prev: false
+next: false
+editUrl: false
+---
+
+# BHRGT
+
+## Interfaces
+
+- [BoreholeSampleAnalysis](/docs/bro-xml-parser/reference/api/interfaces/bhrgtboreholesampleanalysis/)
+- [InvestigatedInterval](/docs/bro-xml-parser/reference/api/interfaces/bhrgtinvestigatedinterval/)
+- [SaturatedPermeabilityDetermination](/docs/bro-xml-parser/reference/api/interfaces/bhrgtsaturatedpermeabilitydetermination/)
+- [SaturatedPermeabilityAtSpecificLoad](/docs/bro-xml-parser/reference/api/interfaces/bhrgtsaturatedpermeabilityatspecificload/)
+- [SaturatedPermeabilityAtSpecificDensity](/docs/bro-xml-parser/reference/api/interfaces/bhrgtsaturatedpermeabilityatspecificdensity/)
+- [ConsistencyLimitsDetermination](/docs/bro-xml-parser/reference/api/interfaces/bhrgtconsistencylimitsdetermination/)
+- [PlasticityAtSpecificWaterContent](/docs/bro-xml-parser/reference/api/interfaces/bhrgtplasticityatspecificwatercontent/)
+- [ShearStressChangeDuringHorizontalDeformationDetermination](/docs/bro-xml-parser/reference/api/interfaces/bhrgtshearstresschangeduringhorizontaldeformationdetermination/)
+- [ShearStage](/docs/bro-xml-parser/reference/api/interfaces/bhrgtshearstage/)
+- [ShearStressAtSpecificDeformation](/docs/bro-xml-parser/reference/api/interfaces/bhrgtshearstressatspecificdeformation/)
+- [ConsolidationStageAtHorizontalDeformation](/docs/bro-xml-parser/reference/api/interfaces/bhrgtconsolidationstageathorizontaldeformation/)
+- [ConsolidationStep](/docs/bro-xml-parser/reference/api/interfaces/bhrgtconsolidationstep/)
+- [HeightAfterSpecificConsolidationTime](/docs/bro-xml-parser/reference/api/interfaces/bhrgtheightafterspecificconsolidationtime/)
+- [MadeSpecimenForHorizontalDeformation](/docs/bro-xml-parser/reference/api/interfaces/bhrgtmadespecimenforhorizontaldeformation/)
+- [ShearStressChangeDuringLoadingDetermination](/docs/bro-xml-parser/reference/api/interfaces/bhrgtshearstresschangeduringloadingdetermination/)
+- [LoadStage](/docs/bro-xml-parser/reference/api/interfaces/bhrgtloadstage/)
+- [ShearStressAtSpecificLoad](/docs/bro-xml-parser/reference/api/interfaces/bhrgtshearstressatspecificload/)
+- [ConsolidationStageAtLoading](/docs/bro-xml-parser/reference/api/interfaces/bhrgtconsolidationstageatloading/)
+- [VolumeAtSpecificConsolidation](/docs/bro-xml-parser/reference/api/interfaces/bhrgtvolumeatspecificconsolidation/)
+- [SaturationStageAtLoading](/docs/bro-xml-parser/reference/api/interfaces/bhrgtsaturationstageatloading/)
+- [MadeSpecimenForLoading](/docs/bro-xml-parser/reference/api/interfaces/bhrgtmadespecimenforloading/)
+- [DrainageStripCorrection](/docs/bro-xml-parser/reference/api/interfaces/bhrgtdrainagestripcorrection/)
+- [MembraneCorrection](/docs/bro-xml-parser/reference/api/interfaces/bhrgtmembranecorrection/)
+- [VolumetricMassDensitySolidsDetermination](/docs/bro-xml-parser/reference/api/interfaces/bhrgtvolumetricmassdensitysolidsdetermination/)
+- [VolumetricMassDensityDetermination](/docs/bro-xml-parser/reference/api/interfaces/bhrgtvolumetricmassdensitydetermination/)
+- [CarbonateContentDetermination](/docs/bro-xml-parser/reference/api/interfaces/bhrgtcarbonatecontentdetermination/)
+- [OrganicMatterContentDetermination](/docs/bro-xml-parser/reference/api/interfaces/bhrgtorganicmattercontentdetermination/)
+- [WaterContentDetermination](/docs/bro-xml-parser/reference/api/interfaces/bhrgtwatercontentdetermination/)
+- [DeterminationResult](/docs/bro-xml-parser/reference/api/interfaces/bhrgtdeterminationresult/)
+- [ParticleSizeDistributionDetermination](/docs/bro-xml-parser/reference/api/interfaces/bhrgtparticlesizedistributiondetermination/)
+- [BasicParticleSizeDistribution](/docs/bro-xml-parser/reference/api/interfaces/bhrgtbasicparticlesizedistribution/)
+- [DetailedDistributionFractionLarger63um](/docs/bro-xml-parser/reference/api/interfaces/bhrgtdetaileddistributionfractionlarger63um/)
+- [StandardDistributionFractionLarger63um](/docs/bro-xml-parser/reference/api/interfaces/bhrgtstandarddistributionfractionlarger63um/)
+- [DetailedDistributionFractionSmaller63um](/docs/bro-xml-parser/reference/api/interfaces/bhrgtdetaileddistributionfractionsmaller63um/)
+- [StandardDistributionFractionSmaller63um](/docs/bro-xml-parser/reference/api/interfaces/bhrgtstandarddistributionfractionsmaller63um/)
+- [MaximumUndrainedShearStrengthDetermination](/docs/bro-xml-parser/reference/api/interfaces/bhrgtmaximumundrainedshearstrengthdetermination/)
+- [SettlementCharacteristicsDetermination](/docs/bro-xml-parser/reference/api/interfaces/bhrgtsettlementcharacteristicsdetermination/)
+- [DeterminationStep](/docs/bro-xml-parser/reference/api/interfaces/bhrgtdeterminationstep/)
+- [StressAtSpecificSettlement](/docs/bro-xml-parser/reference/api/interfaces/bhrgtstressatspecificsettlement/)
+- [HeightAtSpecificState](/docs/bro-xml-parser/reference/api/interfaces/bhrgtheightatspecificstate/)
+- [SaturationStageAtCompression](/docs/bro-xml-parser/reference/api/interfaces/bhrgtsaturationstageatcompression/)
+- [InvestigatedMaterial](/docs/bro-xml-parser/reference/api/interfaces/bhrgtinvestigatedmaterial/)
+- [BoreholeSampleDescription](/docs/bro-xml-parser/reference/api/interfaces/bhrgtboreholesampledescription/)
+- [DescriptiveBoreholeLog](/docs/bro-xml-parser/reference/api/interfaces/bhrgtdescriptiveboreholelog/)
+- [PostSedimentaryDiscontinuity](/docs/bro-xml-parser/reference/api/interfaces/bhrgtpostsedimentarydiscontinuity/)
+- [NotDescribedInterval](/docs/bro-xml-parser/reference/api/interfaces/bhrgtnotdescribedinterval/)
+- [Layer](/docs/bro-xml-parser/reference/api/interfaces/bhrgtlayer/)
+- [Rock](/docs/bro-xml-parser/reference/api/interfaces/bhrgtrock/)
+- [WeatheringDegree](/docs/bro-xml-parser/reference/api/interfaces/bhrgtweatheringdegree/)
+- [Soil](/docs/bro-xml-parser/reference/api/interfaces/bhrgtsoil/)
+- [Grainshape](/docs/bro-xml-parser/reference/api/interfaces/bhrgtgrainshape/)
+- [FluidMudLayer](/docs/bro-xml-parser/reference/api/interfaces/bhrgtfluidmudlayer/)
+- [SiteCharacteristic](/docs/bro-xml-parser/reference/api/interfaces/bhrgtsitecharacteristic/)
+- [Boring](/docs/bro-xml-parser/reference/api/interfaces/bhrgtboring/)
+- [CompletedInterval](/docs/bro-xml-parser/reference/api/interfaces/bhrgtcompletedinterval/)
+- [ContaminatedInterval](/docs/bro-xml-parser/reference/api/interfaces/bhrgtcontaminatedinterval/)
+- [SampledInterval](/docs/bro-xml-parser/reference/api/interfaces/bhrgtsampledinterval/)
+- [CoreRecovery](/docs/bro-xml-parser/reference/api/interfaces/bhrgtcorerecovery/)
+- [Sampler](/docs/bro-xml-parser/reference/api/interfaces/bhrgtsampler/)
+- [BoringVelocity](/docs/bro-xml-parser/reference/api/interfaces/bhrgtboringvelocity/)
+- [BoredInterval](/docs/bro-xml-parser/reference/api/interfaces/bhrgtboredinterval/)
+- [ExcavatedLayer](/docs/bro-xml-parser/reference/api/interfaces/bhrgtexcavatedlayer/)
+- [StandardizedLocation](/docs/bro-xml-parser/reference/api/interfaces/bhrgtstandardizedlocation/)
+- [DeliveredVerticalPosition](/docs/bro-xml-parser/reference/api/interfaces/bhrgtdeliveredverticalposition/)
+- [DeliveredLocation](/docs/bro-xml-parser/reference/api/interfaces/bhrgtdeliveredlocation/)
+- [ReportHistory](/docs/bro-xml-parser/reference/api/interfaces/bhrgtreporthistory/)
+- [IntermediateEvent](/docs/bro-xml-parser/reference/api/interfaces/bhrgtintermediateevent/)
+- [RegistrationHistory](/docs/bro-xml-parser/reference/api/interfaces/bhrgtregistrationhistory/)
+- [Organization](/docs/bro-xml-parser/reference/api/interfaces/bhrgtorganization/)
+
+## References
+
+### BHRGTObject
+
+Re-exports [BHRGTObject](/docs/bro-xml-parser/reference/api/general/bhrgtobject/)

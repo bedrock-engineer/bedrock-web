@@ -8,20 +8,9 @@ editUrl: false
 # Type Alias: BHRGData
 
 ```ts
-type BHRGData = object & Produced<typeof BHRG_PRODUCER>;
+type BHRGData = EntryData<"BHR-G", BHRGObject>;
 ```
 
-Defined in: [src/types/index.ts:188](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L188)
+Defined in: [src/types/index.ts:66](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/types/index.ts#L66)
 
-Complete BHR-G (Geological Borehole) data (metadata + layers).
-
-Inferred from `BHRG_PRODUCER`; `meta` (parse metadata) and the optional
-user-set `alias` are the only fields not produced from the XML.
-
-## Type Declaration
-
-| Name | Type | Defined in |
-| ------ | ------ | ------ |
-| `dataType` | `"BHR-G"` | [src/types/index.ts:188](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L188) |
-| `meta` | [`ParseMeta`](/docs/bro-xml-parser/reference/api/general/parsemeta/)\<`"BHR-G"`\> | [src/types/index.ts:188](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L188) |
-| `alias?` | `string` | [src/types/index.ts:188](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L188) |
+A parsed BHR-G (geological borehole). [BHRGObject](/docs/bro-xml-parser/reference/api/general/bhrgobject/) is generated from its object schema.

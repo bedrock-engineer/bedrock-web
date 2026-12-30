@@ -1,0 +1,40 @@
+---
+title: BHRGTObject
+prev: false
+next: false
+editUrl: false
+---
+
+# Interface: BHRGTObject
+
+Defined in: [src/object-schema/generated/bhrgt.ts:3474](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3474)
+
+A BHRGT entry, as a BRO-XML file holds it.
+
+## Properties
+
+| Property | Type | Description | Defined in |
+| ------ | ------ | ------ | ------ |
+| <a id="registrationobject"></a> `registrationObject` | `"BHR_GT_O"` \| `"BHR_GT_O_DP"` | The name of the element in the BRO-XML file that held the BRO entry. | [src/object-schema/generated/bhrgt.ts:3476](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3476) |
+| <a id="broid"></a> `broId` | `string` | - | [src/object-schema/generated/bhrgt.ts:3477](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3477) |
+| <a id="deliveryaccountableparty"></a> `deliveryAccountableParty` | `string` \| `null` | - | [src/object-schema/generated/bhrgt.ts:3478](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3478) |
+| <a id="objectidaccountableparty"></a> `objectIdAccountableParty` | `string` \| `null` | - | [src/object-schema/generated/bhrgt.ts:3479](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3479) |
+| <a id="deliveryresponsibleparty"></a> `deliveryResponsibleParty` | `string` \| `null` | - | [src/object-schema/generated/bhrgt.ts:3480](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3480) |
+| <a id="qualityregime"></a> `qualityRegime` | `string` | - | [src/object-schema/generated/bhrgt.ts:3481](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3481) |
+| <a id="deliverycontext"></a> `deliveryContext` | [`Coded`](/docs/bro-xml-parser/reference/api/general/coded/) | Code list `urn:bro:bhrgt:DeliveryContext`. | [src/object-schema/generated/bhrgt.ts:3483](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3483) |
+| <a id="surveypurpose"></a> `surveyPurpose` | [`Coded`](/docs/bro-xml-parser/reference/api/general/coded/) | Code list `urn:bro:bhrgt:SurveyPurpose`. | [src/object-schema/generated/bhrgt.ts:3485](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3485) |
+| <a id="discipline"></a> `discipline` | [`Coded`](/docs/bro-xml-parser/reference/api/general/coded/) | Code list `urn:bro:bhrgt:Discipline`. | [src/object-schema/generated/bhrgt.ts:3487](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3487) |
+| <a id="surveyprocedure"></a> `surveyProcedure` | [`Coded`](/docs/bro-xml-parser/reference/api/general/coded/) | Code list `urn:bro:bhrgt:SurveyProcedure`. | [src/object-schema/generated/bhrgt.ts:3489](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3489) |
+| <a id="researchreportdate"></a> `researchReportDate` | `string` \| [`VoidReason`](/docs/bro-xml-parser/reference/api/general/voidreason/)\<`"onbekend"`\> \| `null` | - | [src/object-schema/generated/bhrgt.ts:3490](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3490) |
+| <a id="researchoperator"></a> `researchOperator` | [`Organization`](/docs/bro-xml-parser/reference/api/interfaces/bhrgtorganization/) \| `null` | - | [src/object-schema/generated/bhrgt.ts:3491](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3491) |
+| <a id="sitecharacteristicdetermined"></a> `siteCharacteristicDetermined` | `boolean` \| `null` | - | [src/object-schema/generated/bhrgt.ts:3492](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3492) |
+| <a id="registrationhistory"></a> `registrationHistory` | [`RegistrationHistory`](/docs/bro-xml-parser/reference/api/interfaces/bhrgtregistrationhistory/) | - | [src/object-schema/generated/bhrgt.ts:3493](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3493) |
+| <a id="reporthistory"></a> `reportHistory` | [`ReportHistory`](/docs/bro-xml-parser/reference/api/interfaces/bhrgtreporthistory/) | - | [src/object-schema/generated/bhrgt.ts:3494](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3494) |
+| <a id="deliveredlocation"></a> `deliveredLocation` | [`DeliveredLocation`](/docs/bro-xml-parser/reference/api/interfaces/bhrgtdeliveredlocation/) | - | [src/object-schema/generated/bhrgt.ts:3495](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3495) |
+| <a id="deliveredverticalposition"></a> `deliveredVerticalPosition` | [`DeliveredVerticalPosition`](/docs/bro-xml-parser/reference/api/interfaces/bhrgtdeliveredverticalposition/) | - | [src/object-schema/generated/bhrgt.ts:3496](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3496) |
+| <a id="standardizedlocation"></a> `standardizedLocation` | [`StandardizedLocation`](/docs/bro-xml-parser/reference/api/interfaces/bhrgtstandardizedlocation/) | - | [src/object-schema/generated/bhrgt.ts:3497](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3497) |
+| <a id="boring"></a> `boring` | [`Boring`](/docs/bro-xml-parser/reference/api/interfaces/bhrgtboring/) | - | [src/object-schema/generated/bhrgt.ts:3498](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3498) |
+| <a id="sitecharacteristic"></a> `siteCharacteristic` | \| [`SiteCharacteristic`](/docs/bro-xml-parser/reference/api/interfaces/bhrgtsitecharacteristic/) \| `null` | - | [src/object-schema/generated/bhrgt.ts:3499](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3499) |
+| <a id="fluidmudlayer"></a> `fluidMudLayer` | [`FluidMudLayer`](/docs/bro-xml-parser/reference/api/interfaces/bhrgtfluidmudlayer/) \| `null` | - | [src/object-schema/generated/bhrgt.ts:3500](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3500) |
+| <a id="boreholesampledescription"></a> `boreholeSampleDescription` | \| [`BoreholeSampleDescription`](/docs/bro-xml-parser/reference/api/interfaces/bhrgtboreholesampledescription/) \| `null` | - | [src/object-schema/generated/bhrgt.ts:3501](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3501) |
+| <a id="boreholesampleanalysis"></a> `boreholeSampleAnalysis` | \| [`BoreholeSampleAnalysis`](/docs/bro-xml-parser/reference/api/interfaces/bhrgtboreholesampleanalysis/) \| `null` | - | [src/object-schema/generated/bhrgt.ts:3502](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L3502) |

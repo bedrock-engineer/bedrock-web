@@ -1,0 +1,23 @@
+---
+title: CompletedInterval
+prev: false
+next: false
+editUrl: false
+---
+
+# Interface: CompletedInterval
+
+Defined in: [src/object-schema/generated/bhrg.ts:8662](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8662)
+
+## Properties
+
+| Property | Type | Description | Defined in |
+| ------ | ------ | ------ | ------ |
+| <a id="begindepth"></a> `beginDepth` | `number` \| `null` | De diepte vanaf waar het gat op een bepaalde manier is afgewerkt. In m. | [src/object-schema/generated/bhrg.ts:8668](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8668) |
+| <a id="enddepth"></a> `endDepth` | `number` \| `null` | De diepte tot waar het gat op een bepaalde manier is afgewerkt. In m. | [src/object-schema/generated/bhrg.ts:8674](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8674) |
+| <a id="permanentcasingpresent"></a> `permanentCasingPresent` | `boolean` \| `null` | De aanduiding die aangeeft of er na het voltooien van de werkzaamheden buizen in de ondergrond zijn achtergelaten die de wand van het geboorde gat afsluiten. De wand van het geboorde gat kan over bepaalde trajecten worden verbuisd, maar er kunnen ook per ongeluk buizen in het gat zijn achtergebleven. Redenen om het gat verbuisd achter te laten zijn bijvoorbeeld voorkomen dat in de ondergrond al aanwezige verontreiniging zich kan verspreiden, of beschermen van het boorgat en de daarin aanwezige constructies tegen instorting of corrosie. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is zelden informatie over permanente verbuizing vastgelegd. | [src/object-schema/generated/bhrg.ts:8680](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8680) |
+| <a id="diameterpermanentcasing"></a> `diameterPermanentCasing` | `number` \| `null` | De buitendiameter van de permanente verbuizing. In mm. | [src/object-schema/generated/bhrg.ts:8686](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8686) |
+| <a id="materialpermanentcasing"></a> `materialPermanentCasing` | [`Coded`](/docs/bro-xml-parser/reference/api/general/coded/) \| `null` | Het materiaal waaruit de op de gegeven diepte achtergebleven buizen bestaan. | [src/object-schema/generated/bhrg.ts:8688](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8688) |
+| <a id="backfillmaterial"></a> `backfillMaterial` | [`Coded`](/docs/bro-xml-parser/reference/api/general/coded/) | Het materiaal waarmee de ruimte die door het boren op een bepaalde diepte in de ondergrond is ontstaan geheel of gedeeltelijk is opgevuld. Het is goede praktijk het boorgat zo achter te laten dat de opbouw van de ondergrond voor wat betreft het waterkerend en waterdoorlatend vermogen zo goed mogelijk is hersteld. De materialen zijn in categorieën geplaatst die in dat aspect inzicht geven. Code list `urn:bro:bhrg:BackfillMaterial`. | [src/object-schema/generated/bhrg.ts:8696](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8696) |
+| <a id="backfillmaterialwashed"></a> `backfillMaterialWashed` | `boolean` \| `null` | De aanduiding die in het geval zand of grind gebruikt is als aanvulmateriaal aangeeft of de fijne grond is uitgespoeld. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is dit gegeven zelden vastgelegd. | [src/object-schema/generated/bhrg.ts:8702](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8702) |
+| <a id="backfillmaterialcertified"></a> `backfillMaterialCertified` | `boolean` \| `null` | De aanduiding die aangeeft of het aanvulmateriaal een productcertificaat heeft. De huidige certificaten zijn de productcertificaten voor zand en grind voor drinkwaterproductie en voor filterzand voor milieukundig grondwateronderzoek. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is dit gegeven zelden vastgelegd. | [src/object-schema/generated/bhrg.ts:8708](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8708) |

@@ -8,11 +8,9 @@ editUrl: false
 # Type Alias: RegistrationHistory
 
 ```ts
-type RegistrationHistory = NonNullable<Produced<typeof BORE_PRODUCER>["registrationHistory"]>;
+type RegistrationHistory = BHRGTObject["registrationHistory"];
 ```
 
-Defined in: [src/types/index.ts:178](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L178)
+Defined in: [src/types/index.ts:63](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/types/index.ts#L63)
 
-The BRO registration history, shared by every registration type. The
-`brocom:*` history block is identical across schemas, so it is derived from one
-of them (BORE\_PRODUCER).
+The BRO registration history; the `brocom:*` block is the same in every registration type.

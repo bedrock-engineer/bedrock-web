@@ -7,19 +7,18 @@ editUrl: false
 
 # Interface: Coded
 
-Defined in: [src/core/producer.ts:39](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/core/producer.ts#L39)
+Defined in: [src/object-schema/values.ts:21](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/values.ts#L21)
 
 A BRO coded value: the `code` text plus the `codeSpace` domain URI that the XML
 carries as a `codeSpace` attribute (e.g. `urn:bro:cpt:QualityClass`).
 
 First-class data, so the domain is never guessed from a field name — the
 `describe` helper in the `/reference-codes` subpath resolves it correctly by
-`codeSpace`. An absent or nil coded element parses to `null`; a present one is
-always a full `{ code, codeSpace }`.
+`codeSpace`.
 
 ## Properties
 
 | Property | Type | Defined in |
 | ------ | ------ | ------ |
-| <a id="code"></a> `code` | `string` | [src/core/producer.ts:40](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/core/producer.ts#L40) |
-| <a id="codespace"></a> `codeSpace` | `string` | [src/core/producer.ts:41](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/core/producer.ts#L41) |
+| <a id="code"></a> `code` | `string` | [src/object-schema/values.ts:22](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/values.ts#L22) |
+| <a id="codespace"></a> `codeSpace` | `string` | [src/object-schema/values.ts:23](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/values.ts#L23) |

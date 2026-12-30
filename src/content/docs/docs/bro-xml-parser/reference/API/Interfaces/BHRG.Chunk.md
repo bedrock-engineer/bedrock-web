@@ -1,0 +1,22 @@
+---
+title: Chunk
+prev: false
+next: false
+editUrl: false
+---
+
+# Interface: Chunk
+
+Defined in: [src/object-schema/generated/bhrg.ts:8375](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8375)
+
+## Properties
+
+| Property | Type | Description | Defined in |
+| ------ | ------ | ------ | ------ |
+| <a id="soiltype"></a> `soilType` | [`Coded`](/docs/bro-xml-parser/reference/api/general/coded/) | Het soort grond waaruit de eenheid bestaat, grof getypeerd. Code list `urn:bro:bhrg:SoilType`. | [src/object-schema/generated/bhrg.ts:8381](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8381) |
+| <a id="sizeclass"></a> `sizeClass` | [`Coded`](/docs/bro-xml-parser/reference/api/general/coded/) \| `null` | De grootte van een brokje uitgedrukt in een klasse. In geroerde monsters zijn de afmetingen van brokjes van geen betekenis, in ongeroerde monsters kunnen zij voor de expert van betekenis zijn bij het bepalen van de omstandigheden waaronder de laag is gevormd. De grootte van een brokje wordt bepaald aan de hand van de een-na-langste as. IMBRO/A Voor gegevens die zijn aangeleverd in het kader van archiefoverdracht is dit gegeven niet vastgelegd. | [src/object-schema/generated/bhrg.ts:8387](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8387) |
+| <a id="percentageclass"></a> `percentageClass` | [`Coded`](/docs/bro-xml-parser/reference/api/general/coded/) \| `null` | Het procentuele aandeel in het volume van de grond, uitgedrukt in een klasse. IMBRO/A Het beschrijven van brokjes maakt geen onderdeel uit van de beschrijfprocedure NEN 5104. Wanneer brokjes zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen (beschrijfkwaliteit geologischNEN5104Archief), is niet bekend hoe het aandeel is bepaald. In dat geval wordt de archiefklasse in plaats van de percentageklasse vastgelegd. | [src/object-schema/generated/bhrg.ts:8393](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8393) |
+| <a id="archiveclass"></a> `archiveClass` | [`Coded`](/docs/bro-xml-parser/reference/api/general/coded/) \| `null` | Het aandeel in het volume van de grond, uitgedrukt in een klasse. IMBRO/A Dit gegeven komt alleen voor onder IMBRO/A, en alleen bij gegevens waarvan niet bekend is hoe het aandeel is uitgedrukt. Dat is het geval wanneer het beschrijven van het bestanddeel geen onderdeel uit maakt van de beschrijfprocedure of wanneer niet bekend is onder welke beschrijfprocedure de boormonsterbeschrijving tot stand is gekomen. Het beschrijven van brokjes maakt geen onderdeel uit van de procedure NEN 5104. Wanneer brokjes zijn vastgelegd bij een boormonsterbeschrijving die onder NEN 5104 tot stand is gekomen (beschrijfkwaliteit geologischNEN5104Archief), is niet bekend hoe het aandeel is bepaald. In dat geval wordt de archiefklasse in plaats van de percentageklasse vastgelegd. De hoeveelheid moet beschouwd worden als indicatief. | [src/object-schema/generated/bhrg.ts:8399](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8399) |
+| <a id="colour"></a> `colour` | [`Coded`](/docs/bro-xml-parser/reference/api/general/coded/) \| `null` | De kleur van het materiaal. | [src/object-schema/generated/bhrg.ts:8401](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8401) |
+| <a id="geologicalorigin"></a> `geologicalOrigin` | [`Coded`](/docs/bro-xml-parser/reference/api/general/coded/) \| `null` | De typering van de eenheid naar wording, voor zover dat voor een goed begrip relevant is. | [src/object-schema/generated/bhrg.ts:8403](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8403) |
+| <a id="cemented"></a> `cemented` | `boolean` \| `null` | De aanduiding die aangeeft of het materiaal verkit is. | [src/object-schema/generated/bhrg.ts:8405](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrg.ts#L8405) |

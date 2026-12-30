@@ -7,19 +7,20 @@ sidebar:
 
 [`@bedrock-engineer/bro-xml-parser`](https://github.com/bedrock-engineer/bro-xml-parser-ts)
 is a TypeScript parser for Dutch [Basisregistratie Ondergrond](https://basisregistratieondergrond.nl/)
-(BRO) XML. It reads geotechnical and geological ground investigation data into
-plain typed objects.
+(BRO) XML. It reads geotechnical, geological and groundwater data into plain
+typed objects.
 
 The BRO defines [many registration object types](https://basisregistratieondergrond.nl/inhoud-bro/registratieobjecten/).
-This library covers five:
+This library reads five of them: CPT (cone penetration test), BHR-GT
+(geotechnical borehole), BHR-G (geological borehole), GMW (groundwater
+monitoring well) and GLD (groundwater level dossier). You can see it running on
+real BRO data at [bro.bedrock.engineer](https://bro.bedrock.engineer/).
 
-1. **CPT** (Cone Penetration Test)
-2. **BHR-GT** (Geotechnical Borehole)
-3. **BHR-G** (Geological Borehole)
-4. **GMW** (Groundwater Monitoring Well) 
-5. **GLD** (Groundwater Level)
-
-You can see it running on real BRO data at [bro.bedrock.engineer](https://bro.bedrock.engineer/).
+:::note
+The library is pre-1.0. A minor version can contain breaking changes; the
+[changelog](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/main/CHANGELOG.md)
+lists them.
+:::
 
 ## Install
 
@@ -27,139 +28,110 @@ You can see it running on real BRO data at [bro.bedrock.engineer](https://bro.be
 npm install @bedrock-engineer/bro-xml-parser
 ```
 
-The parser works in three environments through separate entry points. The
-browser build uses the native `DOMParser` and XPath APIs and has no
-dependencies. The Node.js build needs two peer dependencies:
-
-```bash
-npm install @xmldom/xmldom fontoxpath
-```
-
-For edge runtimes (Cloudflare Workers, Deno), install `xpath` instead of
-`fontoxpath`:
+In a browser that is all you need: the parser reads with the native `DOMParser`
+and XPath. On Node.js, Cloudflare Workers and Deno, install two more packages,
+which it reads with there:
 
 ```bash
 npm install @xmldom/xmldom xpath
 ```
 
-## Load the XML
+## Parse a document
 
-The parser takes an XML string, so read the document however fits your setup.
-In the browser, fetch it:
-
-```typescript
-const xmlText = await fetch("/data/CPT000000099543.xml").then((r) => r.text());
-```
-
-In Node.js, read it from disk:
+The parser takes an XML string, so read the document however suits your setup:
+`fetch` it in the browser, or read it from disk in Node.js.
 
 ```typescript
 import { readFile } from "node:fs/promises";
+import { parseCPT } from "@bedrock-engineer/bro-xml-parser";
 
 const xmlText = await readFile("CPT000000099543.xml", "utf8");
+const cpt = parseCPT(xmlText);
+
+cpt.broId; // "CPT000000099543"
+cpt.conePenetrometerSurvey.trajectory.finalDepth; // 7.439 (m)
 ```
 
-## Parse a document
-
-A `BROParser` takes an `XMLAdapter` for its environment. Import both from the
-entry point that matches where your code runs.
-
-In the browser:
+There is a parse function per BRO type: `parseCPT`, `parseBHRGT`, `parseBHRG`,
+`parseGMW` and `parseGLD`. Each refuses a document of another type. When you do
+not know the type in advance, call `parse`. It detects the type from the
+document's namespace, and the result's `broType` narrows it:
 
 ```typescript
-import { BROParser, XMLAdapter } from "@bedrock-engineer/bro-xml-parser";
+import { parse } from "@bedrock-engineer/bro-xml-parser";
 
-const parser = new BROParser(new XMLAdapter());
-const cpt = parser.parseCPT(xmlText);
+const data = parse(xmlText);
 
-console.log(cpt.data.length); // number of measurements
-```
-
-In Node.js, import from the `/node` subpath:
-
-```typescript
-import { BROParser, XMLAdapter } from "@bedrock-engineer/bro-xml-parser/node";
-
-const parser = new BROParser(new XMLAdapter());
-```
-
-On an edge runtime, import from the `/workers` subpath. It avoids fontoxpath,
-so the whole parser bundles to roughly 66 kB gzipped. Bundlers that target
-Cloudflare (the `workerd` export condition) resolve this entry automatically
-from the bare package name:
-
-```typescript
-import { BROParser, XMLAdapter } from "@bedrock-engineer/bro-xml-parser/workers";
-
-const parser = new BROParser(new XMLAdapter());
-```
-
-If you do not know the file type ahead of time, call `parse`. It detects the
-type from the document and returns the matching shape. The result carries a
-top-level `dataType` discriminant, so a `switch` narrows the union without
-type guards:
-
-```typescript
-const data = parser.parse(xmlText);
-
-switch (data.dataType) {
-  // 'CPT' | 'BHR-GT' | 'BHR-G' | 'GMW' | 'GLD'
+switch (data.broType) {
+  case "CPT":
+    console.log(data.conePenetrometerSurvey.trajectory.finalDepth);
+    break;
+  case "BHR-GT":
+  case "BHR-G":
+    console.log(data.boring.finalDepthBoring);
+    break;
+  case "GMW":
+    console.log(data.monitoringTube.length, "tubes");
+    break;
+  case "GLD":
+    console.log(data.observation.length, "observations");
+    break;
 }
 ```
+
+`parse` carries the schemas of all five types. Importing only the functions you
+use keeps the rest out of your bundle: `parseCPT` alone is about 8 kB gzipped
+in a browser, `parse` about 24 kB.
+
+## The same import everywhere
+
+The package's export conditions choose the XML reader, so the import above works
+on every runtime without configuration. Node.js, Workers and Deno (the `node`,
+`workerd` and `deno` conditions) get the `@xmldom/xmldom` reader; browsers get
+the native one.
+
+To choose yourself, import from `@bedrock-engineer/bro-xml-parser/browser` or
+`@bedrock-engineer/bro-xml-parser/xmldom`. A Web Worker needs this: bundlers
+build it with the `browser` condition, but it has no `DOMParser`, so import
+`/xmldom` there.
 
 ## What you get back
 
-A parse method returns one object: identification and survey fields at the top
-level, a `meta` object, and a `data` array of rows. For a CPT, `data` holds
-measurement rows. For a borehole, it holds soil layers.
+A parse function returns one object with BRO's own structure and names: the
+`broId`, the parties and dates of the registration, the location, and the
+investigation itself, such as `conePenetrometerSurvey` for a CPT or `boring` and
+`boreholeSampleDescription` for a borehole. Two fields are the library's own:
+`broType`, and `meta`, which holds the schema version of the document and the
+warnings of the parse.
 
 ```typescript
-const cpt = parser.parseCPT(xmlText);
-
-cpt.broId; // "CPT000000099543"
-cpt.conePenetrometerSurvey?.trajectory?.finalDepth; // { value: 25.5, uom: "m" }
-cpt.data[0]; // { penetrationLength, coneResistance, localFriction, ... }
+cpt.meta;
+// {
+//   schemaVersion: "1.1",
+//   schemaNamespace: "http://www.broservices.nl/xsd/dscpt/1.1",
+//   warnings: [],
+// }
 ```
 
-Fields that carry a physical quantity parse to a `Measure` — the numeric
-`value` plus the `uom` unit of measure the XML declares — rather than a bare
-number, so the unit is never silently dropped.
-
-`meta` records the detected schema version and any non-fatal warnings. Check it
-when a document might use a schema version the library does not target:
-
-```typescript
-if (cpt.meta.warnings.length > 0) {
-  console.warn("Parse warnings:", cpt.meta.warnings);
-}
-```
-
-The [Read parsed results](/docs/bro-xml-parser/guides/results/) guide covers the
-shape of each file type.
-
-## Resolve reference codes
-
-BRO XML stores domain values as [codes](https://www.bro-productomgeving.nl/bpo/release-1.4_Q3_2021/informatie-voor-softwareleveranciers/url-s-publieke-rest-services/waardelijst-service-refcode-service) such as `"langwerpig"` or
-`"ISO19901d8v2014"`. Coded fields parse to a `Coded` object that carries the
-code plus its domain. The `/reference-codes` subpath exports a single
-`describe` function, generated from the
-[BRO reference codes API](https://publiek.broservices.nl/bro/refcodes/v1/codes),
-that turns any `Coded` value into its official Dutch description. The
-generated lookup tables cover all five registration object types:
+Values come in a few shapes. A number whose unit BRO fixes is a plain number in
+that unit. A code from a BRO list is a `Coded`, `{ code, codeSpace }`, which
+`describe` turns into BRO's Dutch description:
 
 ```typescript
 import { describe } from "@bedrock-engineer/bro-xml-parser/reference-codes";
 
-const bore = parser.parseBHRGT(xmlText);
+const qualityClass = cpt.conePenetrometerSurvey.qualityClass;
+// { code: "klasse2", codeSpace: "urn:bro:cpt:QualityClass" }
 
-for (const layer of bore.data) {
-  const name = describe(layer.geotechnicalSoilName);
-  console.log(`${layer.upperBoundary?.value}–${layer.lowerBoundary?.value}m: ${name}`);
-}
+describe(qualityClass); // "Klasse 2 volgens volgens de bij 'sondeernorm' opgegeven norm"
 ```
 
 ## Next steps
 
-- Learn the shape of each result in [Read parsed results](/docs/bro-xml-parser/guides/results/).
-- Extract only the fields you need with a [custom schema](/docs/bro-xml-parser/guides/custom-schemas/).
-- Browse every exported class, function, and type in the [API reference](/docs/bro-xml-parser/reference/).
+[Read parsed results](/docs/bro-xml-parser/guides/results/) walks through the
+shape of each BRO type. [Units, codes and locations](/docs/bro-xml-parser/guides/values/)
+covers the value types. [Read only some fields](/docs/bro-xml-parser/guides/select/)
+shows how to skip the parts of a document you do not need, and
+[Errors and warnings](/docs/bro-xml-parser/guides/errors/) what the parser does
+with a document it cannot fully read. The [API reference](/docs/bro-xml-parser/reference/)
+lists every exported function and type.

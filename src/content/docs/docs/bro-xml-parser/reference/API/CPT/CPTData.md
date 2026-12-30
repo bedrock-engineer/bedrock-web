@@ -8,20 +8,9 @@ editUrl: false
 # Type Alias: CPTData
 
 ```ts
-type CPTData = object & Produced<typeof CPT_PRODUCER>;
+type CPTData = EntryData<"CPT", CPTObject>;
 ```
 
-Defined in: [src/types/index.ts:149](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L149)
+Defined in: [src/types/index.ts:54](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/types/index.ts#L54)
 
-Complete CPT data (metadata + measurements).
-
-Inferred from `CPT_PRODUCER`; `meta` (parse metadata) and the optional
-user-set `alias` are the only fields not produced from the XML.
-
-## Type Declaration
-
-| Name | Type | Defined in |
-| ------ | ------ | ------ |
-| `dataType` | `"CPT"` | [src/types/index.ts:149](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L149) |
-| `meta` | [`ParseMeta`](/docs/bro-xml-parser/reference/api/general/parsemeta/)\<`"CPT"`\> | [src/types/index.ts:149](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L149) |
-| `alias?` | `string` | [src/types/index.ts:149](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/3a8a02c54af388d7b2e730fdfd8afe3ee1b801da/src/types/index.ts#L149) |
+A parsed CPT. [CPTObject](/docs/bro-xml-parser/reference/api/general/cptobject/) is generated from bedrock-parsers' CPT object schema.

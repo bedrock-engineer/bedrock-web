@@ -155,6 +155,8 @@ export default defineConfig({
     "/docs/bedrock-ge": "/docs/bedrock-ge/getting-started/",
     "/docs/cpt-anywidget": "/docs/cpt-anywidget/getting-started/",
     "/docs/bro-xml-parser": "/docs/bro-xml-parser/getting-started/",
+    // parseCustom was replaced by select in bro-xml-parser 0.12.
+    "/docs/bro-xml-parser/guides/custom-schemas": "/docs/bro-xml-parser/guides/select/",
     // Explanation pages moved out of bedrock-ge into the package-independent
     // Concepts topic; the /explanation/* entries cover pre-restructure URLs.
     "/docs/bedrock-ge/explanation/gi-to-geospatial": "/docs/concepts/gi-to-geospatial/",

@@ -1,0 +1,31 @@
+---
+title: StandardDistributionFractionLarger63um
+prev: false
+next: false
+editUrl: false
+---
+
+# Interface: StandardDistributionFractionLarger63um
+
+Defined in: [src/object-schema/generated/bhrgt.ts:4481](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4481)
+
+## Properties
+
+| Property | Type | Description | Defined in |
+| ------ | ------ | ------ | ------ |
+| <a id="fraction63to90um"></a> `fraction63to90um` | `number` \| `null` | Het aandeel van de korrels met een diameter van 63 tot 90 µm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4487](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4487) |
+| <a id="fraction90to125um"></a> `fraction90to125um` | `number` \| `null` | Het aandeel van de korrels met een diameter van 90 tot 125 µm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4493](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4493) |
+| <a id="fraction125to180um"></a> `fraction125to180um` | `number` \| `null` | Het aandeel van de korrels met een diameter van 125 tot 180 µm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4499](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4499) |
+| <a id="fraction180to250um"></a> `fraction180to250um` | `number` \| `null` | Het aandeel van de korrels met een diameter van 180 tot 250 µm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4505](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4505) |
+| <a id="fraction250to355um"></a> `fraction250to355um` | `number` \| `null` | Het aandeel van de korrels met een diameter van 250 tot 355 µm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4511](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4511) |
+| <a id="fraction355to500um"></a> `fraction355to500um` | `number` \| `null` | Het aandeel van de korrels met een diameter van 355 tot 500 µm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4517](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4517) |
+| <a id="fraction500to710um"></a> `fraction500to710um` | `number` \| `null` | Het aandeel van de korrels met een diameter van 500 tot 710 µm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4523](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4523) |
+| <a id="fraction710to1000um"></a> `fraction710to1000um` | `number` \| `null` | Het aandeel van de korrels met een diameter van 710 tot 1000 µm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4529](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4529) |
+| <a id="fraction1000to1400um"></a> `fraction1000to1400um` | `number` \| `null` | Het aandeel van de korrels met een diameter van 1000 tot 1400 µm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4535](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4535) |
+| <a id="fraction1400umto2mm"></a> `fraction1400umto2mm` | `number` \| `null` | Het aandeel van de korrels met een diameter van 1400 µm tot 2 mm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4541](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4541) |
+| <a id="fraction2to4mm"></a> `fraction2to4mm` | `number` \| `null` | Het aandeel van de korrels met een diameter van 2 tot 4 mm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4547](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4547) |
+| <a id="fraction4to8mm"></a> `fraction4to8mm` | `number` \| `null` | Het aandeel van de korrels met een diameter van 4 tot 8 mm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4553](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4553) |
+| <a id="fraction8to16mm"></a> `fraction8to16mm` | `number` \| `null` | Het aandeel van de korrels met een diameter van 8 tot 16 mm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4559](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4559) |
+| <a id="fraction16to31_5mm"></a> `fraction16to31_5mm` | `number` \| `null` | Het aandeel van de korrels met een diameter van 16 tot 31,5 mm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4565](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4565) |
+| <a id="fraction31_5to63mm"></a> `fraction31_5to63mm` | `number` \| `null` | Het aandeel van de korrels met een diameter van 31,5 tot 63 mm in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4571](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4571) |
+| <a id="fractionlarger63mm"></a> `fractionLarger63mm` | `number` \| `null` | Het aandeel van de korrels met een diameter van 63 mm en groter in de massa van het materiaal. In %. | [src/object-schema/generated/bhrgt.ts:4577](https://github.com/bedrock-engineer/bro-xml-parser-ts/blob/4d2f1daacf787f814c59343d97c1d19947879600/src/object-schema/generated/bhrgt.ts#L4577) |
