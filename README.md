@@ -29,6 +29,7 @@ Source for <https://bedrock.engineer>: the Bedrock marketing site, demos, and th
 | `src/pages/`            | Marketing pages (`index`, `services`, `demos`, `tools`, …), Dutch pages under `nl/`, OG image routes |
 | `src/content/docs/docs/`| Starlight docs, one directory per package, plus shared `concepts/`                                    |
 | `src/data/demos.ts`     | Single source of truth for demo/tool cards; pages map over it                                         |
+| `src/data/scenes.ts`    | The 3D pages at `/demos/<id>`: layers, colors and camera. See [3D scenes](#3d-scenes)                 |
 | `src/components/`       | Astro and React components                                                                            |
 | `scripts/docs/`         | Python script that generates the bedrock-ge API reference                                             |
 
@@ -70,6 +71,14 @@ npm run docs:generate
 ```
 
 The script auto-discovers modules in bedrock-ge, extracts docstrings and type annotations, and writes markdown with parameter tables. The generated files are picked up by the `autogenerate` entries in the bedrock-ge sidebar topic in `astro.config.mjs`. This only needs re-running when the bedrock-ge package changes; day-to-day site work can use `npm run build`.
+
+## 3D scenes
+
+`/demos/hk-kaitak` and `/demos/nz-weka-hills` show BIM DataFrames in [kijkdoos](https://github.com/bedrock-engineer/kijkdoos). `scripts/bim-demos/data/` has a BIM DataFrame per scene, written with [bimpolars](https://github.com/bedrock-engineer/bimpolars). After a change there or in the layers, write the files in `public/models/` again:
+
+```bash
+uv run scripts/bim-demos/build.py
+```
 
 ## GEF tables
 
